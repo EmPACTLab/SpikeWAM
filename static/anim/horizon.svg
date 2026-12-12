@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" class="anim anim-horizon" viewBox="0 0 640 400" role="img" aria-labelledby="an-horizon-title an-horizon-desc">
+<style>
+/* shared anim rules: begin */
+.anim { --T: 12s; --a-ink:#1d1d1f; --a-ink2:#6e6e73; --a-ink3:#86868b; --a-line:#d2d2d7; --a-fill:#f5f5f7; --a-panel:#ffffff; --a-accent:#ff5a1f; --a-good:#008009; --a-bad:#d70015; margin:0; }
+.anim svg { display:block; width:100%; height:auto; font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.anim[data-scrub] * { animation-play-state: paused !important; animation-delay: calc(var(--scrub, 0) * -1s) !important; }
+.anim.is-paused * { animation-play-state: paused !important; }
+.anim.an-static * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .anim * { animation: none !important; } }
+/* shared anim rules: end */
+svg.anim { font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; background:#ffffff; }
+.anim-horizon text { font-size: 13px; fill: var(--a-ink2); }
+.anim-horizon .an-horizon-mid { text-anchor: middle; }
+.anim-horizon .an-horizon-math { font-style: italic; }
+.anim-horizon .an-horizon-num { fill: var(--a-ink); font-variant-numeric: tabular-nums; }
+.anim-horizon .an-horizon-key { fill: var(--a-ink); font-weight: 600; }
+.anim-horizon .an-horizon-pole { stroke: var(--a-ink3); stroke-width: 1.5; stroke-dasharray: 3 5; stroke-linecap: round; }
+.anim-horizon .an-horizon-flag { fill: var(--a-ink2); stroke: var(--a-ink2); stroke-width: 1.5; stroke-linejoin: round; }
+.anim-horizon .an-horizon-eye { fill: none; stroke: var(--a-ink2); stroke-width: 1.5; stroke-linejoin: round; }
+.anim-horizon .an-horizon-done { fill: var(--a-line); }
+.anim-horizon .an-horizon-next { fill: var(--a-fill); stroke: var(--a-line); stroke-width: 1.5; }
+.anim-horizon .an-horizon-now { fill: var(--a-accent); }
+.anim-horizon .an-horizon-flash { fill: none; stroke: var(--a-ink2); stroke-width: 2; opacity: 0; }
+.anim-horizon .an-horizon-box { fill: none; stroke: var(--a-ink2); stroke-width: 1.5; stroke-dasharray: 560; stroke-dashoffset: 0; }
+.anim-horizon .an-horizon-eye, .anim-horizon .an-horizon-now, .anim-horizon .an-horizon-pole, .anim-horizon .an-horizon-flash rect, .anim-horizon .an-horizon-next { transform-box: fill-box; transform-origin: 50% 50%; }
+.anim-horizon .an-horizon-pole { transform-origin: 50% 0; }
+
+.anim-horizon .an-horizon-frame { animation: an-horizon-frame var(--T) infinite; }
+@keyframes an-horizon-frame {
+  0% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  4% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-pole { animation: an-horizon-pole var(--T) infinite; }
+@keyframes an-horizon-pole {
+  0% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  4% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-row1 { animation: an-horizon-row1 var(--T) infinite; }
+@keyframes an-horizon-row1 {
+  0%, 4% { opacity: 0; transform: translateY(6px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  6% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-eye1 { animation: an-horizon-eye1 var(--T) infinite; }
+@keyframes an-horizon-eye1 {
+  0%, 6% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  7.5% { transform: scaleY(0.1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  9% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-rp1 { animation: an-horizon-rp1 var(--T) infinite; }
+@keyframes an-horizon-rp1 {
+  0%, 9% { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  11% { transform: scale(1.05); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  13% { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-flash1 { animation: an-horizon-flash1 var(--T) infinite; }
+@keyframes an-horizon-flash1 {
+  0%, 9% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  11% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  13%, 100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-now1 { animation: an-horizon-now1 var(--T) infinite; }
+@keyframes an-horizon-now1 {
+  0%, 13% { opacity: 0; transform: scale(0.8); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  15% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-nums1 { animation: an-horizon-nums1 var(--T) infinite; }
+@keyframes an-horizon-nums1 {
+  0%, 15% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  17% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-row2 { animation: an-horizon-row2 var(--T) infinite; }
+@keyframes an-horizon-row2 {
+  0%, 19% { opacity: 0; transform: translateY(6px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  21% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-eye2 { animation: an-horizon-eye2 var(--T) infinite; }
+@keyframes an-horizon-eye2 {
+  0%, 21% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  22.5% { transform: scaleY(0.1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  24% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-rp2 { animation: an-horizon-rp2 var(--T) infinite; }
+@keyframes an-horizon-rp2 {
+  0%, 24% { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  26% { transform: scale(1.05); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  28% { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-flash2 { animation: an-horizon-flash2 var(--T) infinite; }
+@keyframes an-horizon-flash2 {
+  0%, 24% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  26% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  28%, 100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-now2 { animation: an-horizon-now2 var(--T) infinite; }
+@keyframes an-horizon-now2 {
+  0%, 28% { opacity: 0; transform: scale(0.8); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  30% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-nums2 { animation: an-horizon-nums2 var(--T) infinite; }
+@keyframes an-horizon-nums2 {
+  0%, 30% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  32% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-row3 { animation: an-horizon-row3 var(--T) infinite; }
+@keyframes an-horizon-row3 {
+  0%, 34% { opacity: 0; transform: translateY(6px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  36% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-eye3 { animation: an-horizon-eye3 var(--T) infinite; }
+@keyframes an-horizon-eye3 {
+  0%, 36% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  37.5% { transform: scaleY(0.1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  39% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-rp3 { animation: an-horizon-rp3 var(--T) infinite; }
+@keyframes an-horizon-rp3 {
+  0%, 39% { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  41% { transform: scale(1.05); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  43% { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-flash3 { animation: an-horizon-flash3 var(--T) infinite; }
+@keyframes an-horizon-flash3 {
+  0%, 39% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  41% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  43%, 100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-now3 { animation: an-horizon-now3 var(--T) infinite; }
+@keyframes an-horizon-now3 {
+  0%, 43% { opacity: 0; transform: scale(0.8); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  45% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-nums3 { animation: an-horizon-nums3 var(--T) infinite; }
+@keyframes an-horizon-nums3 {
+  0%, 45% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  47% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-row4 { animation: an-horizon-row4 var(--T) infinite; }
+@keyframes an-horizon-row4 {
+  0%, 49% { opacity: 0; transform: translateY(6px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  51% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-eye4 { animation: an-horizon-eye4 var(--T) infinite; }
+@keyframes an-horizon-eye4 {
+  0%, 51% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  52.5% { transform: scaleY(0.1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  54% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-rp4 { animation: an-horizon-rp4 var(--T) infinite; }
+@keyframes an-horizon-rp4 {
+  0%, 54% { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  56% { transform: scale(1.05); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  58% { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-flash4 { animation: an-horizon-flash4 var(--T) infinite; }
+@keyframes an-horizon-flash4 {
+  0%, 54% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  56% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  58%, 100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-now4 { animation: an-horizon-now4 var(--T) infinite; }
+@keyframes an-horizon-now4 {
+  0%, 58% { opacity: 0; transform: scale(0.8); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  60% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-nums4 { animation: an-horizon-nums4 var(--T) infinite; }
+@keyframes an-horizon-nums4 {
+  0%, 60% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  62% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-row5 { animation: an-horizon-row5 var(--T) infinite; }
+@keyframes an-horizon-row5 {
+  0%, 64% { opacity: 0; transform: translateY(6px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  66% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-eye5 { animation: an-horizon-eye5 var(--T) infinite; }
+@keyframes an-horizon-eye5 {
+  0%, 66% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  67.5% { transform: scaleY(0.1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  69% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-rp5 { animation: an-horizon-rp5 var(--T) infinite; }
+@keyframes an-horizon-rp5 {
+  0%, 69% { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  71% { transform: scale(1.05); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  73% { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-flash5 { animation: an-horizon-flash5 var(--T) infinite; }
+@keyframes an-horizon-flash5 {
+  0%, 69% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  71% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  73%, 100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-now5 { animation: an-horizon-now5 var(--T) infinite; }
+@keyframes an-horizon-now5 {
+  0%, 73% { opacity: 0; transform: scale(0.8); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  75% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-nums5 { animation: an-horizon-nums5 var(--T) infinite; }
+@keyframes an-horizon-nums5 {
+  0%, 75% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  77% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-box { animation: an-horizon-box var(--T) infinite; }
+@keyframes an-horizon-box {
+  0%, 80% { opacity: 0; stroke-dashoffset: 560; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  80.5% { opacity: 1; stroke-dashoffset: 560; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  85% { opacity: 1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  96% { opacity: 1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  100% { opacity: 0; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-end { animation: an-horizon-end var(--T) infinite; }
+@keyframes an-horizon-end {
+  0%, 77% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  80% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+.anim-horizon .an-horizon-const { animation: an-horizon-const var(--T) infinite; }
+@keyframes an-horizon-const {
+  0%, 82% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  85% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  100% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+}
+</style>
+<title id="an-horizon-title">Only the remaining actions are re-planned</title>
+<desc id="an-horizon-desc">Five planning calls of one 25-step segment are drawn as rows of five action blocks: at each call the controller observes, re-plans only the blocks not yet executed toward the same segment endpoint, and executes the next block. The remaining horizon h falls from 25 to 5 steps and the search radius &#948; from 0.40 to 0.10, while every call keeps the same budget of 100 candidate evaluations.</desc>
+<g class="an-horizon-frame">
+<text class="an-horizon-lab an-horizon-mid" x="480" y="72"><tspan class="an-horizon-math">h</tspan></text>
+<text class="an-horizon-lab an-horizon-mid" x="528" y="72"><tspan class="an-horizon-math">&#948;</tspan></text>
+<text class="an-horizon-lab an-horizon-mid" x="584" y="72">budget</text>
+<line class="an-horizon-pole" x1="440" y1="52" x2="440" y2="328"/>
+<path class="an-horizon-flag" d="M440 52 L454 58 L440 64 Z"/>
+</g>
+<g class="an-horizon-row an-horizon-row1">
+<g class="an-horizon-eye an-horizon-eye1"><path d="M28 112 Q40 102 52 112 Q40 122 28 112 Z"/><circle cx="40" cy="112" r="3.5"/></g>
+<text class="an-horizon-lab" x="64" y="116.5">call 1</text>
+<rect class="an-horizon-next an-horizon-rp1" x="112" y="100" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp1" x="176" y="100" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp1" x="240" y="100" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp1" x="304" y="100" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp1" x="368" y="100" width="56" height="24" rx="4"/>
+<g class="an-horizon-flash an-horizon-flash1"><rect class="an-horizon-rp1" x="112" y="100" width="56" height="24" rx="4"/><rect class="an-horizon-rp1" x="176" y="100" width="56" height="24" rx="4"/><rect class="an-horizon-rp1" x="240" y="100" width="56" height="24" rx="4"/><rect class="an-horizon-rp1" x="304" y="100" width="56" height="24" rx="4"/><rect class="an-horizon-rp1" x="368" y="100" width="56" height="24" rx="4"/></g>
+<rect class="an-horizon-now an-horizon-now1" x="112" y="100" width="56" height="24" rx="4"/>
+<g class="an-horizon-nums an-horizon-nums1"><text class="an-horizon-num an-horizon-mid" x="480" y="116.5">25</text><text class="an-horizon-num an-horizon-mid" x="528" y="116.5">0.40</text><text class="an-horizon-num an-horizon-key an-horizon-mid" x="584" y="116.5">100</text></g>
+</g>
+<g class="an-horizon-row an-horizon-row2">
+<g class="an-horizon-eye an-horizon-eye2"><path d="M28 160 Q40 150 52 160 Q40 170 28 160 Z"/><circle cx="40" cy="160" r="3.5"/></g>
+<text class="an-horizon-lab" x="64" y="164.5">call 2</text>
+<rect class="an-horizon-done" x="112" y="148" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp2" x="176" y="148" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp2" x="240" y="148" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp2" x="304" y="148" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp2" x="368" y="148" width="56" height="24" rx="4"/>
+<g class="an-horizon-flash an-horizon-flash2"><rect class="an-horizon-rp2" x="176" y="148" width="56" height="24" rx="4"/><rect class="an-horizon-rp2" x="240" y="148" width="56" height="24" rx="4"/><rect class="an-horizon-rp2" x="304" y="148" width="56" height="24" rx="4"/><rect class="an-horizon-rp2" x="368" y="148" width="56" height="24" rx="4"/></g>
+<rect class="an-horizon-now an-horizon-now2" x="176" y="148" width="56" height="24" rx="4"/>
+<g class="an-horizon-nums an-horizon-nums2"><text class="an-horizon-num an-horizon-mid" x="480" y="164.5">20</text><text class="an-horizon-num an-horizon-mid" x="528" y="164.5">0.28</text><text class="an-horizon-num an-horizon-key an-horizon-mid" x="584" y="164.5">100</text></g>
+</g>
+<g class="an-horizon-row an-horizon-row3">
+<g class="an-horizon-eye an-horizon-eye3"><path d="M28 208 Q40 198 52 208 Q40 218 28 208 Z"/><circle cx="40" cy="208" r="3.5"/></g>
+<text class="an-horizon-lab" x="64" y="212.5">call 3</text>
+<rect class="an-horizon-done" x="112" y="196" width="56" height="24" rx="4"/>
+<rect class="an-horizon-done" x="176" y="196" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp3" x="240" y="196" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp3" x="304" y="196" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp3" x="368" y="196" width="56" height="24" rx="4"/>
+<g class="an-horizon-flash an-horizon-flash3"><rect class="an-horizon-rp3" x="240" y="196" width="56" height="24" rx="4"/><rect class="an-horizon-rp3" x="304" y="196" width="56" height="24" rx="4"/><rect class="an-horizon-rp3" x="368" y="196" width="56" height="24" rx="4"/></g>
+<rect class="an-horizon-now an-horizon-now3" x="240" y="196" width="56" height="24" rx="4"/>
+<g class="an-horizon-nums an-horizon-nums3"><text class="an-horizon-num an-horizon-mid" x="480" y="212.5">15</text><text class="an-horizon-num an-horizon-mid" x="528" y="212.5">0.20</text><text class="an-horizon-num an-horizon-key an-horizon-mid" x="584" y="212.5">100</text></g>
+</g>
+<g class="an-horizon-row an-horizon-row4">
+<g class="an-horizon-eye an-horizon-eye4"><path d="M28 256 Q40 246 52 256 Q40 266 28 256 Z"/><circle cx="40" cy="256" r="3.5"/></g>
+<text class="an-horizon-lab" x="64" y="260.5">call 4</text>
+<rect class="an-horizon-done" x="112" y="244" width="56" height="24" rx="4"/>
+<rect class="an-horizon-done" x="176" y="244" width="56" height="24" rx="4"/>
+<rect class="an-horizon-done" x="240" y="244" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp4" x="304" y="244" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp4" x="368" y="244" width="56" height="24" rx="4"/>
+<g class="an-horizon-flash an-horizon-flash4"><rect class="an-horizon-rp4" x="304" y="244" width="56" height="24" rx="4"/><rect class="an-horizon-rp4" x="368" y="244" width="56" height="24" rx="4"/></g>
+<rect class="an-horizon-now an-horizon-now4" x="304" y="244" width="56" height="24" rx="4"/>
+<g class="an-horizon-nums an-horizon-nums4"><text class="an-horizon-num an-horizon-mid" x="480" y="260.5">10</text><text class="an-horizon-num an-horizon-mid" x="528" y="260.5">0.14</text><text class="an-horizon-num an-horizon-key an-horizon-mid" x="584" y="260.5">100</text></g>
+</g>
+<g class="an-horizon-row an-horizon-row5">
+<g class="an-horizon-eye an-horizon-eye5"><path d="M28 304 Q40 294 52 304 Q40 314 28 304 Z"/><circle cx="40" cy="304" r="3.5"/></g>
+<text class="an-horizon-lab" x="64" y="308.5">call 5</text>
+<rect class="an-horizon-done" x="112" y="292" width="56" height="24" rx="4"/>
+<rect class="an-horizon-done" x="176" y="292" width="56" height="24" rx="4"/>
+<rect class="an-horizon-done" x="240" y="292" width="56" height="24" rx="4"/>
+<rect class="an-horizon-done" x="304" y="292" width="56" height="24" rx="4"/>
+<rect class="an-horizon-next an-horizon-rp5" x="368" y="292" width="56" height="24" rx="4"/>
+<g class="an-horizon-flash an-horizon-flash5"><rect class="an-horizon-rp5" x="368" y="292" width="56" height="24" rx="4"/></g>
+<rect class="an-horizon-now an-horizon-now5" x="368" y="292" width="56" height="24" rx="4"/>
+<g class="an-horizon-nums an-horizon-nums5"><text class="an-horizon-num an-horizon-mid" x="480" y="308.5">5</text><text class="an-horizon-num an-horizon-mid" x="528" y="308.5">0.10</text><text class="an-horizon-num an-horizon-key an-horizon-mid" x="584" y="308.5">100</text></g>
+</g>
+<text class="an-horizon-end an-horizon-mid" x="440" y="352">same endpoint</text>
+<rect class="an-horizon-box" x="560" y="88" width="48" height="240" rx="10"/>
+<text class="an-horizon-const an-horizon-key an-horizon-mid" x="584" y="352">constant</text>
+</svg>

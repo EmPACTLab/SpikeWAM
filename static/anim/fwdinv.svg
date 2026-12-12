@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" class="anim anim-fwdinv" viewBox="0 0 640 400" role="img" aria-labelledby="an-fwdinv-title an-fwdinv-desc">
+<style>
+/* shared anim rules: begin */
+.anim { --T: 12s; --a-ink:#1d1d1f; --a-ink2:#6e6e73; --a-ink3:#86868b; --a-line:#d2d2d7; --a-fill:#f5f5f7; --a-panel:#ffffff; --a-accent:#ff5a1f; --a-good:#008009; --a-bad:#d70015; margin:0; }
+.anim svg { display:block; width:100%; height:auto; font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.anim[data-scrub] * { animation-play-state: paused !important; animation-delay: calc(var(--scrub, 0) * -1s) !important; }
+.anim.is-paused * { animation-play-state: paused !important; }
+.anim.an-static * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .anim * { animation: none !important; } }
+/* shared anim rules: end */
+svg.anim { font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; background:#ffffff; }
+/* fwdinv: shapes and type */
+.anim-fwdinv .an-fwdinv-key { font-size: 13px; font-weight: 600; fill: var(--a-ink); }
+.anim-fwdinv .an-fwdinv-lab { font-size: 13px; fill: var(--a-ink2); }
+.anim-fwdinv .an-fwdinv-math { font-size: 13px; fill: var(--a-ink); }
+.anim-fwdinv .an-fwdinv-it { font-style: italic; }
+.anim-fwdinv .an-fwdinv-sub { font-size: 10px; fill: var(--a-ink2); }
+.anim-fwdinv .an-fwdinv-chip { fill: var(--a-fill); stroke: var(--a-line); stroke-width: 1.5; }
+.anim-fwdinv .an-fwdinv-box { fill: var(--a-panel); stroke: var(--a-line); stroke-width: 1.5; }
+.anim-fwdinv .an-fwdinv-link { fill: none; stroke: var(--a-line); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.anim-fwdinv .an-fwdinv-n { fill: var(--a-panel); stroke: var(--a-ink2); stroke-width: 1.5; }
+.anim-fwdinv .an-fwdinv-spike { fill: none; stroke: var(--a-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.anim-fwdinv .an-fwdinv-arrow { fill: none; stroke: var(--a-ink3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 0; }
+.anim-fwdinv .an-fwdinv-pf { fill: var(--a-line); }
+.anim-fwdinv .an-fwdinv-pb { fill: none; stroke: var(--a-ink3); stroke-width: 1.5; }
+.anim-fwdinv .an-fwdinv-cb { fill: var(--a-fill); stroke: var(--a-line); stroke-width: 1.5; }
+.anim-fwdinv .an-fwdinv-dot { fill: var(--a-ink2); }
+.anim-fwdinv .an-fwdinv-hr { fill: none; stroke: var(--a-accent); stroke-width: 2; }
+.anim-fwdinv .an-fwdinv-bar { fill: var(--a-line); transform-box: fill-box; transform-origin: 0 50%; }
+.anim-fwdinv .an-fwdinv-best { fill: var(--a-accent); }
+.anim-fwdinv .an-fwdinv-dash { fill: none; stroke: var(--a-ink3); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 4 5; }
+.anim-fwdinv .an-fwdinv-head2 { fill: none; stroke: var(--a-ink3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* fwdinv: one 12 s timeline, keyframes in percent of it */
+.anim-fwdinv .an-fwdinv-m { animation-duration: var(--T); animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+.anim-fwdinv .an-fwdinv-h0, .anim-fwdinv .an-fwdinv-h1, .anim-fwdinv .an-fwdinv-h2, .anim-fwdinv .an-fwdinv-h3, .anim-fwdinv .an-fwdinv-h4 { opacity: 0; }
+.anim-fwdinv .an-fwdinv-in { animation-name: an-fwdinv-k-in; }
+.anim-fwdinv .an-fwdinv-ar1 { animation-name: an-fwdinv-k-ar1; }
+.anim-fwdinv .an-fwdinv-head { animation-name: an-fwdinv-k-head; }
+.anim-fwdinv .an-fwdinv-neur { animation-name: an-fwdinv-k-neur; }
+.anim-fwdinv .an-fwdinv-spike { animation-name: an-fwdinv-k-spike; }
+.anim-fwdinv .an-fwdinv-ar2 { animation-name: an-fwdinv-k-ar2; }
+.anim-fwdinv .an-fwdinv-plan { animation-name: an-fwdinv-k-plan; }
+.anim-fwdinv .an-fwdinv-pfill0 { animation-name: an-fwdinv-k-pf0; }
+.anim-fwdinv .an-fwdinv-pfill1 { animation-name: an-fwdinv-k-pf1; }
+.anim-fwdinv .an-fwdinv-pfill2 { animation-name: an-fwdinv-k-pf2; }
+.anim-fwdinv .an-fwdinv-pfill3 { animation-name: an-fwdinv-k-pf3; }
+.anim-fwdinv .an-fwdinv-pfill4 { animation-name: an-fwdinv-k-pf4; }
+.anim-fwdinv .an-fwdinv-planlab { animation-name: an-fwdinv-k-planlab; }
+.anim-fwdinv .an-fwdinv-r0 { animation-name: an-fwdinv-k-r0; }
+.anim-fwdinv .an-fwdinv-r1 { animation-name: an-fwdinv-k-r1; }
+.anim-fwdinv .an-fwdinv-r2 { animation-name: an-fwdinv-k-r2; }
+.anim-fwdinv .an-fwdinv-r3 { animation-name: an-fwdinv-k-r3; }
+.anim-fwdinv .an-fwdinv-split { animation-name: an-fwdinv-k-split; }
+.anim-fwdinv .an-fwdinv-candlab { animation-name: an-fwdinv-k-candlab; }
+.anim-fwdinv .an-fwdinv-wm { animation-name: an-fwdinv-k-wm; }
+.anim-fwdinv .an-fwdinv-dot { animation-name: an-fwdinv-k-dot; }
+.anim-fwdinv .an-fwdinv-h0 { animation-name: an-fwdinv-k-h0; }
+.anim-fwdinv .an-fwdinv-h1 { animation-name: an-fwdinv-k-h1; }
+.anim-fwdinv .an-fwdinv-h2 { animation-name: an-fwdinv-k-h2; }
+.anim-fwdinv .an-fwdinv-h3 { animation-name: an-fwdinv-k-h3; }
+.anim-fwdinv .an-fwdinv-h4 { animation-name: an-fwdinv-k-h4; }
+.anim-fwdinv .an-fwdinv-ends { animation-name: an-fwdinv-k-ends; }
+.anim-fwdinv .an-fwdinv-costlab { animation-name: an-fwdinv-k-costlab; }
+.anim-fwdinv .an-fwdinv-b0 { animation-name: an-fwdinv-k-b0; }
+.anim-fwdinv .an-fwdinv-b1 { animation-name: an-fwdinv-k-b1; }
+.anim-fwdinv .an-fwdinv-b2 { animation-name: an-fwdinv-k-b2; }
+.anim-fwdinv .an-fwdinv-b3 { animation-name: an-fwdinv-k-b3; }
+.anim-fwdinv .an-fwdinv-best { animation-name: an-fwdinv-k-best; }
+.anim-fwdinv .an-fwdinv-ann { animation-name: an-fwdinv-k-ann; }
+
+/* 0-14 %: latents, head, spike, arrow to the plan */
+@keyframes an-fwdinv-k-in { 0% { opacity: 0; } 4%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-ar1 { 0%, 3% { stroke-dashoffset: 40; opacity: 1; } 8%, 96% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes an-fwdinv-k-head { 0%, 4% { opacity: 0; } 8%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-neur { 0%, 6% { opacity: 0; } 10%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-spike { 0%, 9% { opacity: 0; } 9.6% { opacity: 1; } 10.6% { opacity: 0; } 11.2% { opacity: 1; } 12.2% { opacity: 0; } 12.8%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-ar2 { 0%, 11% { stroke-dashoffset: 40; opacity: 1; } 14%, 96% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+/* 14-30 %: the five plan blocks fill left to right */
+@keyframes an-fwdinv-k-plan { 0%, 12% { opacity: 0; } 15%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-pf0 { 0%, 14% { opacity: 0; } 17.2%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-pf1 { 0%, 17.2% { opacity: 0; } 20.4%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-pf2 { 0%, 20.4% { opacity: 0; } 23.6%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-pf3 { 0%, 23.6% { opacity: 0; } 26.8%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-pf4 { 0%, 26.8% { opacity: 0; } 30%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-planlab { 0%, 26% { opacity: 0; } 30%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 30-44 %: the plan splits into four candidate rows */
+@keyframes an-fwdinv-k-r0 { 0%, 30% { opacity: 0; transform: translateY(-104px); } 38%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes an-fwdinv-k-r1 { 0%, 32% { opacity: 0; transform: translateY(-152px); } 40%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes an-fwdinv-k-r2 { 0%, 34% { opacity: 0; transform: translateY(-200px); } 42%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes an-fwdinv-k-r3 { 0%, 36% { opacity: 0; transform: translateY(-248px); } 44%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes an-fwdinv-k-split { 0%, 30% { opacity: 0; } 34%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-candlab { 0%, 43% { opacity: 0; } 47%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-wm { 0%, 39% { opacity: 0; } 44%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 44-70 %: rollout, one block per 5.2 % in all rows; the state dot steps into each active block */
+@keyframes an-fwdinv-k-dot {
+  0%, 45% { transform: translateX(-208px); }
+  46.4%, 49.2% { transform: translateX(-184px); }
+  50.6%, 54.4% { transform: translateX(-144px); }
+  55.8%, 59.6% { transform: translateX(-104px); }
+  61%, 64.8% { transform: translateX(-64px); }
+  66.2%, 69.4% { transform: translateX(-24px); }
+  70.8%, 100% { transform: none; }
+}
+@keyframes an-fwdinv-k-h0 { 0%, 44% { opacity: 0; } 45%, 48.6% { opacity: 1; } 49.6%, 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-h1 { 0%, 49.2% { opacity: 0; } 50.2%, 53.8% { opacity: 1; } 54.8%, 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-h2 { 0%, 54.4% { opacity: 0; } 55.4%, 59% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-h3 { 0%, 59.6% { opacity: 0; } 60.6%, 64.2% { opacity: 1; } 65.2%, 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-h4 { 0%, 64.8% { opacity: 0; } 65.8%, 69.4% { opacity: 1; } 70.4%, 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-ends { 0%, 68% { opacity: 0; } 72%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 70-84 %: cost bars grow, the shortest turns orange */
+@keyframes an-fwdinv-k-costlab { 0%, 70% { opacity: 0; } 73%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-b0 { 0%, 70% { opacity: 1; transform: scaleX(0); } 75%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes an-fwdinv-k-b1 { 0%, 71% { opacity: 1; transform: scaleX(0); } 76%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes an-fwdinv-k-b2 { 0%, 72% { opacity: 1; transform: scaleX(0); } 77%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes an-fwdinv-k-b3 { 0%, 73% { opacity: 1; transform: scaleX(0); } 78%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes an-fwdinv-k-best { 0%, 79% { opacity: 0; } 81%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes an-fwdinv-k-ann { 0%, 81% { opacity: 0; } 84%, 96% { opacity: 1; } 100% { opacity: 0; } }
+</style>
+  <title id="an-fwdinv-title">An inverse model proposes, a forward model checks</title>
+  <desc id="an-fwdinv-desc">A spiking action head maps the current and goal latents to a plan of five blocks of five actions, and candidate plans near it are rolled out block by block by a spiking world model that keeps one recurrent state per candidate. Each final latent is scored by its terminal goal cost, and the candidate with the lowest cost is marked.</desc>
+
+  <!-- (A) inverse model: latents, action head, plan -->
+  <g class="an-fwdinv-m an-fwdinv-in">
+    <rect class="an-fwdinv-chip" x="24" y="64" width="32" height="24" rx="4"/>
+    <rect class="an-fwdinv-chip" x="24" y="96" width="32" height="24" rx="4"/>
+    <text class="an-fwdinv-math" x="40" y="80.5" text-anchor="middle"><tspan class="an-fwdinv-it">z</tspan><tspan class="an-fwdinv-sub" dy="3">t</tspan></text>
+    <text class="an-fwdinv-math" x="40" y="112.5" text-anchor="middle"><tspan class="an-fwdinv-it">z</tspan><tspan class="an-fwdinv-sub" dy="3">g</tspan></text>
+  </g>
+  <path class="an-fwdinv-m an-fwdinv-arrow an-fwdinv-ar1" d="M58 76H76M72 72L76 76L72 80"/>
+  <path class="an-fwdinv-m an-fwdinv-arrow an-fwdinv-ar1" d="M58 108H76M72 104L76 108L72 112"/>
+  <g class="an-fwdinv-m an-fwdinv-head">
+    <text class="an-fwdinv-key" x="80" y="40">spiking action head</text>
+    <rect class="an-fwdinv-box" x="80" y="56" width="112" height="72" rx="10"/>
+  </g>
+  <g class="an-fwdinv-m an-fwdinv-neur">
+    <path class="an-fwdinv-link" d="M117 92H127M145 92H155"/>
+    <circle class="an-fwdinv-n" cx="108" cy="92" r="9"/>
+    <circle class="an-fwdinv-n" cx="136" cy="92" r="9"/>
+    <circle class="an-fwdinv-n" cx="164" cy="92" r="9"/>
+  </g>
+  <path class="an-fwdinv-m an-fwdinv-spike" d="M158 96H162V88H166V96H170"/>
+  <path class="an-fwdinv-m an-fwdinv-arrow an-fwdinv-ar2" d="M196 92H218M214 88L218 92L214 96"/>
+
+  <g class="an-fwdinv-m an-fwdinv-pfill0"><rect class="an-fwdinv-pf" x="224" y="80" width="24" height="24" rx="4"/></g>
+  <g class="an-fwdinv-m an-fwdinv-pfill1"><rect class="an-fwdinv-pf" x="264" y="80" width="24" height="24" rx="4"/></g>
+  <g class="an-fwdinv-m an-fwdinv-pfill2"><rect class="an-fwdinv-pf" x="304" y="80" width="24" height="24" rx="4"/></g>
+  <g class="an-fwdinv-m an-fwdinv-pfill3"><rect class="an-fwdinv-pf" x="344" y="80" width="24" height="24" rx="4"/></g>
+  <g class="an-fwdinv-m an-fwdinv-pfill4"><rect class="an-fwdinv-pf" x="384" y="80" width="24" height="24" rx="4"/></g>
+  <g class="an-fwdinv-m an-fwdinv-plan">
+    <rect class="an-fwdinv-pb" x="224" y="80" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-pb" x="264" y="80" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-pb" x="304" y="80" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-pb" x="344" y="80" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-pb" x="384" y="80" width="24" height="24" rx="4"/>
+  </g>
+  <text class="an-fwdinv-m an-fwdinv-lab an-fwdinv-planlab" x="424" y="96.5">plan, 5 blocks of 5 actions</text>
+
+  <!-- (B) forward model: four candidate rows, one state each -->
+  <g class="an-fwdinv-m an-fwdinv-split">
+    <path class="an-fwdinv-dash" d="M396 112V168"/>
+    <path class="an-fwdinv-head2" d="M392 164L396 168L400 164"/>
+  </g>
+  <text class="an-fwdinv-m an-fwdinv-lab an-fwdinv-candlab" x="224" y="160">candidates near the plan</text>
+  <g class="an-fwdinv-m an-fwdinv-wm">
+    <text class="an-fwdinv-key" x="24" y="264">spiking world model</text>
+    <text class="an-fwdinv-lab" x="24" y="284">one state per candidate</text>
+    <path class="an-fwdinv-link" d="M196 184H192V352H196"/>
+  </g>
+  <g class="an-fwdinv-m an-fwdinv-r0">
+    <rect class="an-fwdinv-cb" x="224" y="184" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="264" y="184" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="304" y="184" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="344" y="184" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="384" y="184" width="24" height="24" rx="4"/>
+    <circle class="an-fwdinv-m an-fwdinv-dot" cx="420" cy="196" r="6"/>
+  </g>
+  <g class="an-fwdinv-m an-fwdinv-r1">
+    <rect class="an-fwdinv-cb" x="224" y="232" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="264" y="232" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="304" y="232" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="344" y="232" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="384" y="232" width="24" height="24" rx="4"/>
+    <circle class="an-fwdinv-m an-fwdinv-dot" cx="420" cy="244" r="6"/>
+  </g>
+  <g class="an-fwdinv-m an-fwdinv-r2">
+    <rect class="an-fwdinv-cb" x="224" y="280" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="264" y="280" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="304" y="280" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="344" y="280" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="384" y="280" width="24" height="24" rx="4"/>
+    <circle class="an-fwdinv-m an-fwdinv-dot" cx="420" cy="292" r="6"/>
+  </g>
+  <g class="an-fwdinv-m an-fwdinv-r3">
+    <rect class="an-fwdinv-cb" x="224" y="328" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="264" y="328" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="304" y="328" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="344" y="328" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-cb" x="384" y="328" width="24" height="24" rx="4"/>
+    <circle class="an-fwdinv-m an-fwdinv-dot" cx="420" cy="340" r="6"/>
+  </g>
+
+  <!-- rollout sweep: one column of blocks at a time, all rows at once -->
+  <g class="an-fwdinv-m an-fwdinv-h0">
+    <rect class="an-fwdinv-hr" x="224" y="184" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="224" y="232" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="224" y="280" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="224" y="328" width="24" height="24" rx="4"/>
+  </g>
+  <g class="an-fwdinv-m an-fwdinv-h1">
+    <rect class="an-fwdinv-hr" x="264" y="184" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="264" y="232" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="264" y="280" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="264" y="328" width="24" height="24" rx="4"/>
+  </g>
+  <g class="an-fwdinv-m an-fwdinv-h2">
+    <rect class="an-fwdinv-hr" x="304" y="184" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="304" y="232" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="304" y="280" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="304" y="328" width="24" height="24" rx="4"/>
+  </g>
+  <g class="an-fwdinv-m an-fwdinv-h3">
+    <rect class="an-fwdinv-hr" x="344" y="184" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="344" y="232" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="344" y="280" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="344" y="328" width="24" height="24" rx="4"/>
+  </g>
+  <g class="an-fwdinv-m an-fwdinv-h4">
+    <rect class="an-fwdinv-hr" x="384" y="184" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="384" y="232" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="384" y="280" width="24" height="24" rx="4"/>
+    <rect class="an-fwdinv-hr" x="384" y="328" width="24" height="24" rx="4"/>
+  </g>
+
+  <!-- final latents -->
+  <g class="an-fwdinv-m an-fwdinv-ends">
+    <rect class="an-fwdinv-chip" x="432" y="184" width="40" height="24" rx="4"/>
+    <rect class="an-fwdinv-chip" x="432" y="232" width="40" height="24" rx="4"/>
+    <rect class="an-fwdinv-chip" x="432" y="280" width="40" height="24" rx="4"/>
+    <rect class="an-fwdinv-chip" x="432" y="328" width="40" height="24" rx="4"/>
+    <text class="an-fwdinv-math" x="452" y="200.5" text-anchor="middle"><tspan class="an-fwdinv-it">ẑ</tspan><tspan class="an-fwdinv-sub" dy="3">end</tspan></text>
+    <text class="an-fwdinv-math" x="452" y="248.5" text-anchor="middle"><tspan class="an-fwdinv-it">ẑ</tspan><tspan class="an-fwdinv-sub" dy="3">end</tspan></text>
+    <text class="an-fwdinv-math" x="452" y="296.5" text-anchor="middle"><tspan class="an-fwdinv-it">ẑ</tspan><tspan class="an-fwdinv-sub" dy="3">end</tspan></text>
+    <text class="an-fwdinv-math" x="452" y="344.5" text-anchor="middle"><tspan class="an-fwdinv-it">ẑ</tspan><tspan class="an-fwdinv-sub" dy="3">end</tspan></text>
+  </g>
+
+  <!-- (C) terminal goal cost -->
+  <text class="an-fwdinv-m an-fwdinv-key an-fwdinv-costlab" x="488" y="160">terminal goal cost</text>
+  <rect class="an-fwdinv-m an-fwdinv-bar an-fwdinv-b0" x="488" y="190" width="104" height="12" rx="4"/>
+  <rect class="an-fwdinv-m an-fwdinv-bar an-fwdinv-b1" x="488" y="238" width="32" height="12" rx="4"/>
+  <rect class="an-fwdinv-m an-fwdinv-bar an-fwdinv-b2" x="488" y="286" width="112" height="12" rx="4"/>
+  <rect class="an-fwdinv-m an-fwdinv-bar an-fwdinv-b3" x="488" y="334" width="64" height="12" rx="4"/>
+  <rect class="an-fwdinv-m an-fwdinv-best" x="488" y="238" width="32" height="12" rx="4"/>
+  <text class="an-fwdinv-m an-fwdinv-key an-fwdinv-ann" x="528" y="248.5">lowest cost</text>
+</svg>

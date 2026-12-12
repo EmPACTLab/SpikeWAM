@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpikeWAM: Spiking World-Action Model for Efficient Closed-Loop Planning</title>
+<meta name="description" content="SpikeWAM is a spiking world-action model that corrects its plan in closed loop under a constant search budget.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="static/css/style.css">
+<link rel="stylesheet" href="static/css/anim.css">
+<link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<nav class="localnav" aria-label="Sections">
+  <div class="localnav-in">
+    <a class="localnav-logo" href="#top"><picture><source type="image/webp" srcset="static/img/logo.webp"><img src="static/img/logo.png" width="70" height="22" alt="SpikeWAM"></picture></a>
+    <ul class="localnav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#rollouts">Rollouts</a></li>
+    </ul>
+    <a class="pill pill-small" href="#demo">Watch the demo</a>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero" id="top" tabindex="-1">
+  <h1 class="hero-title rise">SpikeWAM: Spiking World-Action Model for Efficient Closed-Loop Planning</h1>
+  <p class="lead rise">Current world-action models re-encode every observation and restart planning at every step. SpikeWAM couples a goal-conditioned spiking inverse model that proposes a plan with a recurrent spiking forward model that scores candidates near it, and refines only the unexecuted actions under a constant budget.</p>
+  <p class="byline rise">Zinan&nbsp;Liu, Zhaolin&nbsp;Men, Chengbo&nbsp;Yan, Qiutian&nbsp;Li, Yawei&nbsp;Li, Cheston&nbsp;Tan, Addison&nbsp;Lin&nbsp;Wang</p>
+  <div class="entries rise">
+    <div class="actions">
+      <!-- Add the arXiv URL to the Paper link when ready. -->
+      <a class="pill-outline" href="">Paper</a>
+      <a class="pill-outline" href="https://github.com/EmPACTLab/SpikeWAM">Code</a>
+      <a class="more" href="#abstract">Read the abstract</a>
+    </div>
+  </div>
+</header>
+
+<section class="band-black demo" id="demo" aria-label="Demo video">
+  <div class="col-wide">
+    <video class="demo-frame" controls playsinline preload="none" width="1920" height="1080" poster="static/img/demo_mosaic.webp" aria-label="SpikeWAM demo">
+      <source src="static/video/demo.mp4" type="video/mp4">
+      <a href="static/video/demo.mp4">Open the demo video</a>
+    </video>
+    <p class="demo-supplement"><a href="static/video/supplementary.mp4">Watch the full supplementary video</a></p>
+  </div>
+</section>
+
+<section class="section band-grey" id="highlights" aria-labelledby="h-highlights">
+  <div class="col">
+    <h2 class="headline" id="h-highlights">Highlights</h2>
+    <div class="grid grid-2 tiles">
+      <div class="tile"><p class="stat">95.8–100%</p><p>Success on the four LeWM goal-reaching tasks (Dev&#8209;500).</p></div>
+      <div class="tile"><p class="stat">+10.0–31.0<span class="unit">pp</span></p><p>Percentage points of success over the default LeWM planner on the four LeWM tasks.</p></div>
+      <div class="tile"><p class="stat">43.9×</p><p>Fewer imagined transitions than LeWM on the four LeWM tasks.</p></div>
+      <div class="tile"><p class="stat">581×</p><p>Less modelled energy than LeWM on the four LeWM tasks, 13.4&nbsp;mJ per episode.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="overview" aria-labelledby="h-overview">
+  <div class="col">
+    <h2 class="headline" id="h-overview">Frequent feedback, small budget.</h2>
+    <figure class="fig">
+      <a class="fig-zoom" href="static/img/teaser.webp" title="Open the full-size figure"><picture>
+        <source type="image/webp" srcset="static/img/teaser.webp">
+        <img src="static/img/teaser.png" width="2000" height="777" loading="lazy" decoding="async" alt="Left: conventional planning restarts its search at every step, while SpikeWAM reuses encoder state, predicts, refines a plan under a budget and reaches the goal. Right: bar chart of goal-reaching success for LeWM and SpikeWAM on PushT, TwoRoom, Reacher and Cube, with +19 points mean success, 44 times fewer transitions and 581 times lower modelled energy, and a PointMaze example where SpikeWAM reaches the goal.">
+      </picture></a>
+      <figcaption><b>(a)</b> SpikeWAM couples a goal-conditioned inverse module that proposes actions with a spiking forward predictor that evaluates them under a fixed budget. <b>(b)</b> On Dev&#8209;500, across the four LeWM tasks, SpikeWAM raises mean goal-reaching success over LeWM by 19 points with 44× fewer imagined transitions and 581× lower modelled energy.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tight" id="abstract" aria-labelledby="h-abstract">
+  <div class="col-text">
+    <h2 class="headline" id="h-abstract">Abstract</h2>
+    <p class="abstract-text">World-action models (WAMs) enable robots to anticipate action outcomes but typically process closed-loop feedback in independent steps. This necessitates repeated image encoding and trajectory optimization, making frequent correction computationally expensive. By contrast, biological sensorimotor control efficiently combines sensory coding with internal prediction for adaptive behavior. Inspired by this, we propose <strong>SpikeWAM</strong>, a novel spiking world-action model for efficient goal-reaching under tight computational budgets. Our key idea is a <strong>coupled spiking forward-inverse architecture</strong>, where a goal-conditioned inverse module proposes an initial action sequence and a recurrent forward predictor evaluates candidates via independent latent rollouts. To refine these proposals, we introduce Spike Population Search (SPS), which leverages first-spike sampling and comparison-driven membrane updates to reoptimize the unexecuted plan over a shrinking horizon with a constant search budget. To minimize overhead, a training-free sigma-delta conversion of the frozen visual encoder enables incremental perception by reusing computation across observations. On four LeWM goal-reaching tasks, SpikeWAM achieves 95.8% to 100% success, outperforming the default LeWM planner by <strong>10.0 to 31.0</strong> percentage points while reducing imagined transitions by <strong>43.9×</strong> and modelled energy by <strong>581×</strong> (13.4&nbsp;mJ per episode). On the multi-object OGBench-Scene, it exceeds a retrained LeWM by <strong>8.3</strong> points on goal-changing states at <strong>443×</strong> lower energy. Under a ten-step observation delay, it maintains <strong>92.8% to 93.6%</strong> success on PushT and Reacher, versus at most 9.6% and 50.8% without a world model.</p>
+    <p class="tldr"><b>TL;DR:</b> SpikeWAM is a spiking world-action model that corrects its plan in closed loop under a constant search budget, reaching 95.8% to 100% success on four LeWM tasks with 581× less modelled energy than the default LeWM planner.</p>
+  </div>
+</section>
+
+<section class="section band-grey" id="method" aria-labelledby="h-method">
+  <div class="col">
+    <h2 class="headline" id="h-method">Three modules, one loop.</h2>
+    <figure class="fig">
+      <a class="fig-zoom panel" href="static/img/architecture.webp" title="Open the full-size figure"><picture>
+        <source type="image/webp" srcset="static/img/architecture.webp">
+        <img src="static/img/architecture.png" width="2000" height="805" loading="lazy" decoding="async" alt="Architecture of SpikeWAM in three panels: (a) a frozen sigma-delta ViT encodes the goal once and then sends sparse events for later observations, (b) a spiking action head proposes action blocks and a spiking world model rolls out candidate plans to a goal cost, (c) Spike Population Search samples candidates by a first-spike race, updates a neuron population by pairwise comparisons and outputs a mean plan, which is executed for a few steps before observing again.">
+      </picture></a>
+      <figcaption><b>Overview of SpikeWAM.</b> The controller executes a few actions, observes again, and refines the remaining plan.</figcaption>
+    </figure>
+  </div>
+  <div class="col-wide features">
+      <article class="feature" aria-labelledby="h-feat-perception">
+        <figure class="anim anim-perception">
+          <a class="fig-zoom anim-link" href="static/anim/perception.svg" title="Open the diagram on its own">
+          <svg viewBox="0 0 640 400" role="img" aria-labelledby="an-perception-title an-perception-desc">
+            <title id="an-perception-title">Perception sends only what changed</title>
+            <desc id="an-perception-desc">A stepped line shows one activation level of the encoder changing over successive observations, with an orange tick under each step for the signed change the sigma-delta encoder sends, up for a rise and down for a fall. Six patch grids of one PushT episode then show that the goal image lights every patch and costs 7.78 mJ, while the frames at t = 0 to 20 light only the patches where something moved and cost 0.68 to 2.26 mJ.</desc>
+            <defs>
+              <rect id="an-perception-tile" width="72" height="72" rx="4"/>
+            </defs>
+
+            <g class="an-perception-chart">
+              <g class="an-perception-axes">
+                <path class="an-perception-axis" d="M24 128H416"/>
+                <path class="an-perception-base" d="M24 160H416"/>
+                <text class="an-perception-lbl" x="416" y="116" text-anchor="end">observations</text>
+              </g>
+              <path class="an-perception-level" d="M24 112H88V80H160V64H240V96H320V48H416"/>
+              <g class="an-perception-ticks">
+                <g class="an-perception-tk an-perception-up an-perception-tk1"><path d="M88 160V144"/><circle cx="88" cy="144" r="3"/></g>
+                <g class="an-perception-tk an-perception-up an-perception-tk2"><path d="M160 160V152"/><circle cx="160" cy="152" r="3"/></g>
+                <g class="an-perception-tk an-perception-dn an-perception-tk3"><path d="M240 160V176"/><circle cx="240" cy="176" r="3"/></g>
+                <g class="an-perception-tk an-perception-up an-perception-tk4"><path d="M320 160V136"/><circle cx="320" cy="136" r="3"/></g>
+              </g>
+              <text class="an-perception-lbl an-perception-say" x="440" y="152">the encoder sends<tspan class="an-perception-key" x="440" dy="18">the signed change</tspan></text>
+            </g>
+
+            <g class="an-perception-grids">
+              <g class="an-perception-g an-perception-g0">
+                <text class="an-perception-lbl" x="60" y="232" text-anchor="middle">goal image</text>
+                <use class="an-perception-bg" href="#an-perception-tile" x="24" y="248"/>
+                <g class="an-perception-c an-perception-c0 an-perception-all">
+                  <rect x="25" y="249" width="10" height="10" rx="1.5"/><rect x="37" y="249" width="10" height="10" rx="1.5"/><rect x="49" y="249" width="10" height="10" rx="1.5"/><rect x="61" y="249" width="10" height="10" rx="1.5"/><rect x="73" y="249" width="10" height="10" rx="1.5"/><rect x="85" y="249" width="10" height="10" rx="1.5"/>
+                  <rect x="25" y="261" width="10" height="10" rx="1.5"/><rect x="37" y="261" width="10" height="10" rx="1.5"/><rect x="49" y="261" width="10" height="10" rx="1.5"/><rect x="61" y="261" width="10" height="10" rx="1.5"/><rect x="73" y="261" width="10" height="10" rx="1.5"/><rect x="85" y="261" width="10" height="10" rx="1.5"/>
+                  <rect x="25" y="273" width="10" height="10" rx="1.5"/><rect x="37" y="273" width="10" height="10" rx="1.5"/><rect x="49" y="273" width="10" height="10" rx="1.5"/><rect x="61" y="273" width="10" height="10" rx="1.5"/><rect x="73" y="273" width="10" height="10" rx="1.5"/><rect x="85" y="273" width="10" height="10" rx="1.5"/>
+                  <rect x="25" y="285" width="10" height="10" rx="1.5"/><rect x="37" y="285" width="10" height="10" rx="1.5"/><rect x="49" y="285" width="10" height="10" rx="1.5"/><rect x="61" y="285" width="10" height="10" rx="1.5"/><rect x="73" y="285" width="10" height="10" rx="1.5"/><rect x="85" y="285" width="10" height="10" rx="1.5"/>
+                  <rect x="25" y="297" width="10" height="10" rx="1.5"/><rect x="37" y="297" width="10" height="10" rx="1.5"/><rect x="49" y="297" width="10" height="10" rx="1.5"/><rect x="61" y="297" width="10" height="10" rx="1.5"/><rect x="73" y="297" width="10" height="10" rx="1.5"/><rect x="85" y="297" width="10" height="10" rx="1.5"/>
+                  <rect x="25" y="309" width="10" height="10" rx="1.5"/><rect x="37" y="309" width="10" height="10" rx="1.5"/><rect x="49" y="309" width="10" height="10" rx="1.5"/><rect x="61" y="309" width="10" height="10" rx="1.5"/><rect x="73" y="309" width="10" height="10" rx="1.5"/><rect x="85" y="309" width="10" height="10" rx="1.5"/>
+                </g>
+              </g>
+              <text class="an-perception-v an-perception-v0" x="60" y="344" text-anchor="middle">7.78 mJ</text>
+
+              <g class="an-perception-g an-perception-g1">
+                <text class="an-perception-lbl" x="164" y="232" text-anchor="middle">t = 0</text>
+                <use class="an-perception-bg" href="#an-perception-tile" x="128" y="248"/>
+                <g class="an-perception-c an-perception-c1">
+                  <rect x="141" y="261" width="10" height="10" rx="1.5"/>
+                  <rect x="153" y="261" width="10" height="10" rx="1.5"/>
+                  <rect x="153" y="273" width="10" height="10" rx="1.5"/>
+                  <rect x="153" y="285" width="10" height="10" rx="1.5"/>
+                  <rect x="165" y="285" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="165" y="261" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="141" y="273" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="165" y="273" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="177" y="285" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="177" y="297" width="10" height="10" rx="1.5"/>
+                </g>
+              </g>
+              <text class="an-perception-v an-perception-v1" x="164" y="344" text-anchor="middle">2.26 mJ</text>
+
+              <g class="an-perception-g an-perception-g2">
+                <text class="an-perception-lbl" x="268" y="232" text-anchor="middle">t = 5</text>
+                <use class="an-perception-bg" href="#an-perception-tile" x="232" y="248"/>
+                <g class="an-perception-c an-perception-c2">
+                  <rect x="257" y="273" width="10" height="10" rx="1.5"/>
+                  <rect x="269" y="273" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="257" y="285" width="10" height="10" rx="1.5"/>
+                </g>
+              </g>
+              <text class="an-perception-v an-perception-v2" x="268" y="344" text-anchor="middle">0.68 mJ</text>
+
+              <g class="an-perception-g an-perception-g3">
+                <text class="an-perception-lbl" x="372" y="232" text-anchor="middle">t = 10</text>
+                <use class="an-perception-bg" href="#an-perception-tile" x="336" y="248"/>
+                <g class="an-perception-c an-perception-c3">
+                  <rect x="361" y="273" width="10" height="10" rx="1.5"/>
+                  <rect x="373" y="285" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="373" y="273" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="361" y="285" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="385" y="285" width="10" height="10" rx="1.5"/>
+                </g>
+              </g>
+              <text class="an-perception-v an-perception-v3" x="372" y="344" text-anchor="middle">1.15 mJ</text>
+
+              <g class="an-perception-g an-perception-g4">
+                <text class="an-perception-lbl" x="476" y="232" text-anchor="middle">t = 15</text>
+                <use class="an-perception-bg" href="#an-perception-tile" x="440" y="248"/>
+                <g class="an-perception-c an-perception-c4">
+                  <rect x="477" y="273" width="10" height="10" rx="1.5"/>
+                  <rect x="477" y="285" width="10" height="10" rx="1.5"/>
+                  <rect x="489" y="285" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="489" y="273" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="465" y="285" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="477" y="297" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="489" y="297" width="10" height="10" rx="1.5"/>
+                </g>
+              </g>
+              <text class="an-perception-v an-perception-v4" x="476" y="344" text-anchor="middle">1.42 mJ</text>
+
+              <g class="an-perception-g an-perception-g5">
+                <text class="an-perception-lbl" x="580" y="232" text-anchor="middle">t = 20</text>
+                <use class="an-perception-bg" href="#an-perception-tile" x="544" y="248"/>
+                <g class="an-perception-c an-perception-c5">
+                  <rect x="581" y="285" width="10" height="10" rx="1.5"/>
+                  <rect x="593" y="285" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="593" y="273" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="581" y="297" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="593" y="297" width="10" height="10" rx="1.5"/>
+                  <rect class="an-perception-w" x="605" y="285" width="10" height="10" rx="1.5"/>
+                </g>
+              </g>
+              <text class="an-perception-v an-perception-v5" x="580" y="344" text-anchor="middle">1.27 mJ</text>
+            </g>
+          </svg>
+          </a>
+        </figure>
+        <div class="feature-text">
+          <h3 class="tile-heading" id="h-feat-perception">Stateful Sparse Perception</h3>
+          <p>A training-free sigma-delta conversion of the frozen LeWM encoder sends only signed changes in activation levels. It codes the goal image once and keeps its state, so new observations enter as sparse events.</p>
+        </div>
+      </article>
+      <article class="feature" aria-labelledby="h-feat-fwdinv">
+        <figure class="anim anim-fwdinv">
+          <a class="fig-zoom anim-link" href="static/anim/fwdinv.svg" title="Open the diagram on its own">
+          <svg viewBox="0 0 640 400" role="img" aria-labelledby="an-fwdinv-title an-fwdinv-desc">
+            <title id="an-fwdinv-title">An inverse model proposes, a forward model checks</title>
+            <desc id="an-fwdinv-desc">A spiking action head maps the current and goal latents to a plan of five blocks of five actions, and candidate plans near it are rolled out block by block by a spiking world model that keeps one recurrent state per candidate. Each final latent is scored by its terminal goal cost, and the candidate with the lowest cost is marked.</desc>
+
+            <!-- (A) inverse model: latents, action head, plan -->
+            <g class="an-fwdinv-m an-fwdinv-in">
+              <rect class="an-fwdinv-chip" x="24" y="64" width="32" height="24" rx="4"/>
+              <rect class="an-fwdinv-chip" x="24" y="96" width="32" height="24" rx="4"/>
+              <text class="an-fwdinv-math" x="40" y="80.5" text-anchor="middle"><tspan class="an-fwdinv-it">z</tspan><tspan class="an-fwdinv-sub" dy="3">t</tspan></text>
+              <text class="an-fwdinv-math" x="40" y="112.5" text-anchor="middle"><tspan class="an-fwdinv-it">z</tspan><tspan class="an-fwdinv-sub" dy="3">g</tspan></text>
+            </g>
+            <path class="an-fwdinv-m an-fwdinv-arrow an-fwdinv-ar1" d="M58 76H76M72 72L76 76L72 80"/>
+            <path class="an-fwdinv-m an-fwdinv-arrow an-fwdinv-ar1" d="M58 108H76M72 104L76 108L72 112"/>
+            <g class="an-fwdinv-m an-fwdinv-head">
+              <text class="an-fwdinv-key" x="80" y="40">spiking action head</text>
+              <rect class="an-fwdinv-box" x="80" y="56" width="112" height="72" rx="10"/>
+            </g>
+            <g class="an-fwdinv-m an-fwdinv-neur">
+              <path class="an-fwdinv-link" d="M117 92H127M145 92H155"/>
+              <circle class="an-fwdinv-n" cx="108" cy="92" r="9"/>
+              <circle class="an-fwdinv-n" cx="136" cy="92" r="9"/>
+              <circle class="an-fwdinv-n" cx="164" cy="92" r="9"/>
+            </g>
+            <path class="an-fwdinv-m an-fwdinv-spike" d="M158 96H162V88H166V96H170"/>
+            <path class="an-fwdinv-m an-fwdinv-arrow an-fwdinv-ar2" d="M196 92H218M214 88L218 92L214 96"/>
+
+            <g class="an-fwdinv-m an-fwdinv-pfill0"><rect class="an-fwdinv-pf" x="224" y="80" width="24" height="24" rx="4"/></g>
+            <g class="an-fwdinv-m an-fwdinv-pfill1"><rect class="an-fwdinv-pf" x="264" y="80" width="24" height="24" rx="4"/></g>
+            <g class="an-fwdinv-m an-fwdinv-pfill2"><rect class="an-fwdinv-pf" x="304" y="80" width="24" height="24" rx="4"/></g>
+            <g class="an-fwdinv-m an-fwdinv-pfill3"><rect class="an-fwdinv-pf" x="344" y="80" width="24" height="24" rx="4"/></g>
+            <g class="an-fwdinv-m an-fwdinv-pfill4"><rect class="an-fwdinv-pf" x="384" y="80" width="24" height="24" rx="4"/></g>
+            <g class="an-fwdinv-m an-fwdinv-plan">
+              <rect class="an-fwdinv-pb" x="224" y="80" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-pb" x="264" y="80" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-pb" x="304" y="80" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-pb" x="344" y="80" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-pb" x="384" y="80" width="24" height="24" rx="4"/>
+            </g>
+            <text class="an-fwdinv-m an-fwdinv-lab an-fwdinv-planlab" x="424" y="96.5">plan, 5 blocks of 5 actions</text>
+
+            <!-- (B) forward model: four candidate rows, one state each -->
+            <g class="an-fwdinv-m an-fwdinv-split">
+              <path class="an-fwdinv-dash" d="M396 112V168"/>
+              <path class="an-fwdinv-head2" d="M392 164L396 168L400 164"/>
+            </g>
+            <text class="an-fwdinv-m an-fwdinv-lab an-fwdinv-candlab" x="224" y="160">candidates near the plan</text>
+            <g class="an-fwdinv-m an-fwdinv-wm">
+              <text class="an-fwdinv-key" x="24" y="264">spiking world model</text>
+              <text class="an-fwdinv-lab" x="24" y="284">one state per candidate</text>
+              <path class="an-fwdinv-link" d="M196 184H192V352H196"/>
+            </g>
+            <g class="an-fwdinv-m an-fwdinv-r0">
+              <rect class="an-fwdinv-cb" x="224" y="184" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="264" y="184" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="304" y="184" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="344" y="184" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="384" y="184" width="24" height="24" rx="4"/>
+              <circle class="an-fwdinv-m an-fwdinv-dot" cx="420" cy="196" r="6"/>
+            </g>
+            <g class="an-fwdinv-m an-fwdinv-r1">
+              <rect class="an-fwdinv-cb" x="224" y="232" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="264" y="232" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="304" y="232" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="344" y="232" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="384" y="232" width="24" height="24" rx="4"/>
+              <circle class="an-fwdinv-m an-fwdinv-dot" cx="420" cy="244" r="6"/>
+            </g>
+            <g class="an-fwdinv-m an-fwdinv-r2">
+              <rect class="an-fwdinv-cb" x="224" y="280" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="264" y="280" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="304" y="280" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="344" y="280" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="384" y="280" width="24" height="24" rx="4"/>
+              <circle class="an-fwdinv-m an-fwdinv-dot" cx="420" cy="292" r="6"/>
+            </g>
+            <g class="an-fwdinv-m an-fwdinv-r3">
+              <rect class="an-fwdinv-cb" x="224" y="328" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="264" y="328" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="304" y="328" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="344" y="328" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-cb" x="384" y="328" width="24" height="24" rx="4"/>
+              <circle class="an-fwdinv-m an-fwdinv-dot" cx="420" cy="340" r="6"/>
+            </g>
+
+            <!-- rollout sweep: one column of blocks at a time, all rows at once -->
+            <g class="an-fwdinv-m an-fwdinv-h0">
+              <rect class="an-fwdinv-hr" x="224" y="184" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="224" y="232" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="224" y="280" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="224" y="328" width="24" height="24" rx="4"/>
+            </g>
+            <g class="an-fwdinv-m an-fwdinv-h1">
+              <rect class="an-fwdinv-hr" x="264" y="184" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="264" y="232" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="264" y="280" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="264" y="328" width="24" height="24" rx="4"/>
+            </g>
+            <g class="an-fwdinv-m an-fwdinv-h2">
+              <rect class="an-fwdinv-hr" x="304" y="184" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="304" y="232" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="304" y="280" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="304" y="328" width="24" height="24" rx="4"/>
+            </g>
+            <g class="an-fwdinv-m an-fwdinv-h3">
+              <rect class="an-fwdinv-hr" x="344" y="184" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="344" y="232" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="344" y="280" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="344" y="328" width="24" height="24" rx="4"/>
+            </g>
+            <g class="an-fwdinv-m an-fwdinv-h4">
+              <rect class="an-fwdinv-hr" x="384" y="184" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="384" y="232" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="384" y="280" width="24" height="24" rx="4"/>
+              <rect class="an-fwdinv-hr" x="384" y="328" width="24" height="24" rx="4"/>
+            </g>
+
+            <!-- final latents -->
+            <g class="an-fwdinv-m an-fwdinv-ends">
+              <rect class="an-fwdinv-chip" x="432" y="184" width="40" height="24" rx="4"/>
+              <rect class="an-fwdinv-chip" x="432" y="232" width="40" height="24" rx="4"/>
+              <rect class="an-fwdinv-chip" x="432" y="280" width="40" height="24" rx="4"/>
+              <rect class="an-fwdinv-chip" x="432" y="328" width="40" height="24" rx="4"/>
+              <text class="an-fwdinv-math" x="452" y="200.5" text-anchor="middle"><tspan class="an-fwdinv-it">ẑ</tspan><tspan class="an-fwdinv-sub" dy="3">end</tspan></text>
+              <text class="an-fwdinv-math" x="452" y="248.5" text-anchor="middle"><tspan class="an-fwdinv-it">ẑ</tspan><tspan class="an-fwdinv-sub" dy="3">end</tspan></text>
+              <text class="an-fwdinv-math" x="452" y="296.5" text-anchor="middle"><tspan class="an-fwdinv-it">ẑ</tspan><tspan class="an-fwdinv-sub" dy="3">end</tspan></text>
+              <text class="an-fwdinv-math" x="452" y="344.5" text-anchor="middle"><tspan class="an-fwdinv-it">ẑ</tspan><tspan class="an-fwdinv-sub" dy="3">end</tspan></text>
+            </g>
+
+            <!-- (C) terminal goal cost -->
+            <text class="an-fwdinv-m an-fwdinv-key an-fwdinv-costlab" x="488" y="160">terminal goal cost</text>
+            <rect class="an-fwdinv-m an-fwdinv-bar an-fwdinv-b0" x="488" y="190" width="104" height="12" rx="4"/>
+            <rect class="an-fwdinv-m an-fwdinv-bar an-fwdinv-b1" x="488" y="238" width="32" height="12" rx="4"/>
+            <rect class="an-fwdinv-m an-fwdinv-bar an-fwdinv-b2" x="488" y="286" width="112" height="12" rx="4"/>
+            <rect class="an-fwdinv-m an-fwdinv-bar an-fwdinv-b3" x="488" y="334" width="64" height="12" rx="4"/>
+            <rect class="an-fwdinv-m an-fwdinv-best" x="488" y="238" width="32" height="12" rx="4"/>
+            <text class="an-fwdinv-m an-fwdinv-key an-fwdinv-ann" x="528" y="248.5">lowest cost</text>
+          </svg>
+          </a>
+        </figure>
+        <div class="feature-text">
+          <h3 class="tile-heading" id="h-feat-fwdinv">Spiking Forward-Inverse Models</h3>
+          <p>A goal-conditioned spiking action head proposes a plan. A recurrent spiking world model rolls out each nearby candidate in its own state and scores its terminal goal cost.</p>
+        </div>
+      </article>
+      <article class="feature" aria-labelledby="h-feat-sps">
+        <figure class="anim anim-sps">
+          <a class="fig-zoom anim-link" href="static/anim/sps.svg" title="Open the diagram on its own">
+          <svg viewBox="0 0 640 400" role="img" aria-labelledby="an-sps-title an-sps-desc">
+            <title id="an-sps-title">Spike Population Search refines the plan</title>
+            <desc id="an-sps-desc">For one action coordinate, three stochastic spiking neurons with the offsets minus delta, zero and plus delta race, and the first to spike sets the offset of a candidate. Candidates are ranked by cost and paired best with worst, each membrane moves up by eta for offsets that winners chose and down for offsets that losers chose, and one call spends 100 candidate evaluations, 20 in each of 5 rounds.</desc>
+
+            <g class="an-sps-colA">
+              <text class="an-sps-key an-sps-a0" x="24" y="48">One action coordinate</text>
+              <g class="an-sps-a1">
+                <text class="an-sps-lab" x="32" y="116.5" text-anchor="middle">−<tspan class="an-sps-m">δ</tspan></text>
+                <circle class="an-sps-n" cx="64" cy="112" r="10"/>
+                <rect class="an-sps-track" x="88" y="108" width="48" height="8" rx="4"/>
+                <rect class="an-sps-v" x="88" y="108" width="24" height="8" rx="4"/>
+              </g>
+              <g class="an-sps-a2">
+                <text class="an-sps-lab" x="32" y="164.5" text-anchor="middle">0</text>
+                <circle class="an-sps-n" cx="64" cy="160" r="10"/>
+                <rect class="an-sps-track" x="88" y="156" width="48" height="8" rx="4"/>
+                <rect class="an-sps-v" x="88" y="156" width="24" height="8" rx="4"/>
+              </g>
+              <g class="an-sps-a3">
+                <text class="an-sps-lab" x="32" y="212.5" text-anchor="middle">+<tspan class="an-sps-m">δ</tspan></text>
+                <circle class="an-sps-n" cx="64" cy="208" r="10"/>
+                <rect class="an-sps-track" x="88" y="204" width="48" height="8" rx="4"/>
+                <rect class="an-sps-v" x="88" y="204" width="24" height="8" rx="4"/>
+              </g>
+              <g class="an-sps-a4">
+                <path class="an-sps-rule" d="M160 112H248M160 160H248M160 208H248"/>
+                <text class="an-sps-note" x="112" y="248" text-anchor="middle">membrane</text>
+                <text class="an-sps-note" x="248" y="248" text-anchor="end">time</text>
+              </g>
+              <path class="an-sps-cursor" d="M160 96V224"/>
+              <path class="an-sps-tick an-sps-t1" d="M176 200V216"/>
+              <path class="an-sps-tick an-sps-t2" d="M200 152V168"/>
+              <path class="an-sps-tick an-sps-t3" d="M224 104V120"/>
+              <g class="an-sps-hot">
+                <path class="an-sps-spike" d="M176 200V216"/>
+                <circle class="an-sps-ring" cx="64" cy="208" r="10"/>
+              </g>
+              <g class="an-sps-a5">
+                <path class="an-sps-lead" d="M176 224V256"/>
+                <text class="an-sps-lab" x="176" y="272" text-anchor="middle">first spike sets the offset</text>
+              </g>
+            </g>
+
+            <g class="an-sps-colB">
+              <text class="an-sps-key an-sps-b0" x="288" y="48">Pairwise comparison</text>
+              <rect class="an-sps-bar an-sps-b1" x="312" y="96" width="24" height="8" rx="4"/>
+              <rect class="an-sps-bar an-sps-b2" x="312" y="120" width="40" height="8" rx="4"/>
+              <rect class="an-sps-bar an-sps-b3" x="312" y="144" width="56" height="8" rx="4"/>
+              <rect class="an-sps-bar an-sps-b4" x="312" y="168" width="72" height="8" rx="4"/>
+              <rect class="an-sps-bar an-sps-b5" x="312" y="192" width="88" height="8" rx="4"/>
+              <rect class="an-sps-bar an-sps-b6" x="312" y="216" width="104" height="8" rx="4"/>
+              <text class="an-sps-note an-sps-b7" x="312" y="248">cost</text>
+              <path class="an-sps-brk an-sps-p1" pathLength="1" d="M424 100H456V220H424"/>
+              <path class="an-sps-brk an-sps-p2" pathLength="1" d="M424 124H444V196H424"/>
+              <path class="an-sps-brk an-sps-p3" pathLength="1" d="M424 148H432V172H424"/>
+              <g class="an-sps-win">
+                <path class="an-sps-m1" d="M291 100.5L294.5 104L301 97"/>
+                <path class="an-sps-m2" d="M291 124.5L294.5 128L301 121"/>
+                <path class="an-sps-m3" d="M291 148.5L294.5 152L301 145"/>
+              </g>
+              <g class="an-sps-lose">
+                <path class="an-sps-m3" d="M292 168L300 176M300 168L292 176"/>
+                <path class="an-sps-m2" d="M292 192L300 200M300 192L292 200"/>
+                <path class="an-sps-m1" d="M292 216L300 224M300 216L292 224"/>
+              </g>
+            </g>
+
+            <g class="an-sps-colC">
+              <text class="an-sps-key an-sps-c0" x="488" y="48">Membrane update</text>
+              <g class="an-sps-c1">
+                <circle class="an-sps-n" cx="496" cy="112" r="10"/>
+                <rect class="an-sps-track" x="520" y="108" width="48" height="8" rx="4"/>
+                <rect class="an-sps-v an-sps-down" x="520" y="108" width="8" height="8" rx="4"/>
+                <path class="an-sps-zero" d="M544 102V122"/>
+              </g>
+              <g class="an-sps-c2">
+                <circle class="an-sps-n" cx="496" cy="160" r="10"/>
+                <rect class="an-sps-track" x="520" y="156" width="48" height="8" rx="4"/>
+                <rect class="an-sps-v" x="520" y="156" width="24" height="8" rx="4"/>
+                <path class="an-sps-zero" d="M544 150V170"/>
+              </g>
+              <g class="an-sps-c3">
+                <circle class="an-sps-n" cx="496" cy="208" r="10"/>
+                <rect class="an-sps-track" x="520" y="204" width="48" height="8" rx="4"/>
+                <rect class="an-sps-v an-sps-up" x="520" y="204" width="40" height="8" rx="4"/>
+                <path class="an-sps-zero" d="M544 198V218"/>
+              </g>
+              <g class="an-sps-c4">
+                <text class="an-sps-lab an-sps-neg" x="576" y="116.5">−<tspan class="an-sps-m">η</tspan></text>
+                <text class="an-sps-lab an-sps-pos" x="576" y="212.5">+<tspan class="an-sps-m">η</tspan></text>
+              </g>
+            </g>
+
+            <g class="an-sps-colD">
+              <g class="an-sps-d0">
+                <path class="an-sps-rule" d="M24 296H616"/>
+                <text class="an-sps-lab" x="24" y="328"><tspan class="an-sps-strong"><tspan class="an-sps-m">N</tspan> × <tspan class="an-sps-m">R</tspan> = 100</tspan> candidate evaluations per call<tspan class="an-sps-paren"> (<tspan class="an-sps-m">N</tspan> = 20 candidates in each of <tspan class="an-sps-m">R</tspan> = 5 rounds)</tspan></text>
+                <path class="an-sps-dots" d="M32 352h72M32 360h72M152 352h72M152 360h72M272 352h72M272 360h72M392 352h72M392 360h72M512 352h72M512 360h72"/>
+              </g>
+              <path class="an-sps-dots an-sps-full an-sps-g1" d="M32 352h72M32 360h72"/>
+              <path class="an-sps-dots an-sps-full an-sps-g2" d="M152 352h72M152 360h72"/>
+              <path class="an-sps-dots an-sps-full an-sps-g3" d="M272 352h72M272 360h72"/>
+              <path class="an-sps-dots an-sps-full an-sps-g4" d="M392 352h72M392 360h72"/>
+              <path class="an-sps-dots an-sps-full an-sps-g5" d="M512 352h72M512 360h72"/>
+              <path class="an-sps-dots an-sps-now an-sps-h1" d="M32 352h72M32 360h72"/>
+              <path class="an-sps-dots an-sps-now an-sps-h2" d="M152 352h72M152 360h72"/>
+              <path class="an-sps-dots an-sps-now an-sps-h3" d="M272 352h72M272 360h72"/>
+              <path class="an-sps-dots an-sps-now an-sps-h4" d="M392 352h72M392 360h72"/>
+              <path class="an-sps-dots an-sps-now an-sps-h5" d="M512 352h72M512 360h72"/>
+            </g>
+          </svg>
+          </a>
+        </figure>
+        <div class="feature-text">
+          <h3 class="tile-heading" id="h-feat-sps">Spike Population Search</h3>
+          <p>Inside the planner, each action coordinate is a small population of stochastic spiking neurons, and the first spike sets its offset. Pairwise comparisons between candidates then move the membranes toward the offsets that winners chose.</p>
+        </div>
+      </article>
+      <article class="feature" aria-labelledby="h-feat-horizon">
+        <figure class="anim anim-horizon">
+          <a class="fig-zoom anim-link" href="static/anim/horizon.svg" title="Open the diagram on its own">
+          <svg viewBox="0 0 640 400" role="img" aria-labelledby="an-horizon-title an-horizon-desc">
+          <title id="an-horizon-title">Only the remaining actions are re-planned</title>
+          <desc id="an-horizon-desc">Five planning calls of one 25-step segment are drawn as rows of five action blocks: at each call the controller observes, re-plans only the blocks not yet executed toward the same segment endpoint, and executes the next block. The remaining horizon h falls from 25 to 5 steps and the search radius &#948; from 0.40 to 0.10, while every call keeps the same budget of 100 candidate evaluations.</desc>
+          <g class="an-horizon-frame">
+          <text class="an-horizon-lab an-horizon-mid" x="480" y="72"><tspan class="an-horizon-math">h</tspan></text>
+          <text class="an-horizon-lab an-horizon-mid" x="528" y="72"><tspan class="an-horizon-math">&#948;</tspan></text>
+          <text class="an-horizon-lab an-horizon-mid" x="584" y="72">budget</text>
+          <line class="an-horizon-pole" x1="440" y1="52" x2="440" y2="328"/>
+          <path class="an-horizon-flag" d="M440 52 L454 58 L440 64 Z"/>
+          </g>
+          <g class="an-horizon-row an-horizon-row1">
+          <g class="an-horizon-eye an-horizon-eye1"><path d="M28 112 Q40 102 52 112 Q40 122 28 112 Z"/><circle cx="40" cy="112" r="3.5"/></g>
+          <text class="an-horizon-lab" x="64" y="116.5">call 1</text>
+          <rect class="an-horizon-next an-horizon-rp1" x="112" y="100" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp1" x="176" y="100" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp1" x="240" y="100" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp1" x="304" y="100" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp1" x="368" y="100" width="56" height="24" rx="4"/>
+          <g class="an-horizon-flash an-horizon-flash1"><rect class="an-horizon-rp1" x="112" y="100" width="56" height="24" rx="4"/><rect class="an-horizon-rp1" x="176" y="100" width="56" height="24" rx="4"/><rect class="an-horizon-rp1" x="240" y="100" width="56" height="24" rx="4"/><rect class="an-horizon-rp1" x="304" y="100" width="56" height="24" rx="4"/><rect class="an-horizon-rp1" x="368" y="100" width="56" height="24" rx="4"/></g>
+          <rect class="an-horizon-now an-horizon-now1" x="112" y="100" width="56" height="24" rx="4"/>
+          <g class="an-horizon-nums an-horizon-nums1"><text class="an-horizon-num an-horizon-mid" x="480" y="116.5">25</text><text class="an-horizon-num an-horizon-mid" x="528" y="116.5">0.40</text><text class="an-horizon-num an-horizon-key an-horizon-mid" x="584" y="116.5">100</text></g>
+          </g>
+          <g class="an-horizon-row an-horizon-row2">
+          <g class="an-horizon-eye an-horizon-eye2"><path d="M28 160 Q40 150 52 160 Q40 170 28 160 Z"/><circle cx="40" cy="160" r="3.5"/></g>
+          <text class="an-horizon-lab" x="64" y="164.5">call 2</text>
+          <rect class="an-horizon-done" x="112" y="148" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp2" x="176" y="148" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp2" x="240" y="148" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp2" x="304" y="148" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp2" x="368" y="148" width="56" height="24" rx="4"/>
+          <g class="an-horizon-flash an-horizon-flash2"><rect class="an-horizon-rp2" x="176" y="148" width="56" height="24" rx="4"/><rect class="an-horizon-rp2" x="240" y="148" width="56" height="24" rx="4"/><rect class="an-horizon-rp2" x="304" y="148" width="56" height="24" rx="4"/><rect class="an-horizon-rp2" x="368" y="148" width="56" height="24" rx="4"/></g>
+          <rect class="an-horizon-now an-horizon-now2" x="176" y="148" width="56" height="24" rx="4"/>
+          <g class="an-horizon-nums an-horizon-nums2"><text class="an-horizon-num an-horizon-mid" x="480" y="164.5">20</text><text class="an-horizon-num an-horizon-mid" x="528" y="164.5">0.28</text><text class="an-horizon-num an-horizon-key an-horizon-mid" x="584" y="164.5">100</text></g>
+          </g>
+          <g class="an-horizon-row an-horizon-row3">
+          <g class="an-horizon-eye an-horizon-eye3"><path d="M28 208 Q40 198 52 208 Q40 218 28 208 Z"/><circle cx="40" cy="208" r="3.5"/></g>
+          <text class="an-horizon-lab" x="64" y="212.5">call 3</text>
+          <rect class="an-horizon-done" x="112" y="196" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-done" x="176" y="196" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp3" x="240" y="196" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp3" x="304" y="196" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp3" x="368" y="196" width="56" height="24" rx="4"/>
+          <g class="an-horizon-flash an-horizon-flash3"><rect class="an-horizon-rp3" x="240" y="196" width="56" height="24" rx="4"/><rect class="an-horizon-rp3" x="304" y="196" width="56" height="24" rx="4"/><rect class="an-horizon-rp3" x="368" y="196" width="56" height="24" rx="4"/></g>
+          <rect class="an-horizon-now an-horizon-now3" x="240" y="196" width="56" height="24" rx="4"/>
+          <g class="an-horizon-nums an-horizon-nums3"><text class="an-horizon-num an-horizon-mid" x="480" y="212.5">15</text><text class="an-horizon-num an-horizon-mid" x="528" y="212.5">0.20</text><text class="an-horizon-num an-horizon-key an-horizon-mid" x="584" y="212.5">100</text></g>
+          </g>
+          <g class="an-horizon-row an-horizon-row4">
+          <g class="an-horizon-eye an-horizon-eye4"><path d="M28 256 Q40 246 52 256 Q40 266 28 256 Z"/><circle cx="40" cy="256" r="3.5"/></g>
+          <text class="an-horizon-lab" x="64" y="260.5">call 4</text>
+          <rect class="an-horizon-done" x="112" y="244" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-done" x="176" y="244" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-done" x="240" y="244" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp4" x="304" y="244" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp4" x="368" y="244" width="56" height="24" rx="4"/>
+          <g class="an-horizon-flash an-horizon-flash4"><rect class="an-horizon-rp4" x="304" y="244" width="56" height="24" rx="4"/><rect class="an-horizon-rp4" x="368" y="244" width="56" height="24" rx="4"/></g>
+          <rect class="an-horizon-now an-horizon-now4" x="304" y="244" width="56" height="24" rx="4"/>
+          <g class="an-horizon-nums an-horizon-nums4"><text class="an-horizon-num an-horizon-mid" x="480" y="260.5">10</text><text class="an-horizon-num an-horizon-mid" x="528" y="260.5">0.14</text><text class="an-horizon-num an-horizon-key an-horizon-mid" x="584" y="260.5">100</text></g>
+          </g>
+          <g class="an-horizon-row an-horizon-row5">
+          <g class="an-horizon-eye an-horizon-eye5"><path d="M28 304 Q40 294 52 304 Q40 314 28 304 Z"/><circle cx="40" cy="304" r="3.5"/></g>
+          <text class="an-horizon-lab" x="64" y="308.5">call 5</text>
+          <rect class="an-horizon-done" x="112" y="292" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-done" x="176" y="292" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-done" x="240" y="292" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-done" x="304" y="292" width="56" height="24" rx="4"/>
+          <rect class="an-horizon-next an-horizon-rp5" x="368" y="292" width="56" height="24" rx="4"/>
+          <g class="an-horizon-flash an-horizon-flash5"><rect class="an-horizon-rp5" x="368" y="292" width="56" height="24" rx="4"/></g>
+          <rect class="an-horizon-now an-horizon-now5" x="368" y="292" width="56" height="24" rx="4"/>
+          <g class="an-horizon-nums an-horizon-nums5"><text class="an-horizon-num an-horizon-mid" x="480" y="308.5">5</text><text class="an-horizon-num an-horizon-mid" x="528" y="308.5">0.10</text><text class="an-horizon-num an-horizon-key an-horizon-mid" x="584" y="308.5">100</text></g>
+          </g>
+          <text class="an-horizon-end an-horizon-mid" x="440" y="352">same endpoint</text>
+          <rect class="an-horizon-box" x="560" y="88" width="48" height="240" rx="10"/>
+          <text class="an-horizon-const an-horizon-key an-horizon-mid" x="584" y="352">constant</text>
+          </svg>
+          </a>
+        </figure>
+        <div class="feature-text">
+          <h3 class="tile-heading" id="h-feat-horizon">Budgeted Shrinking-Horizon Planning</h3>
+          <p>After each executed block the controller observes again and reoptimizes only the remaining plan toward the same segment endpoint. The horizon and the search radius shrink while every call keeps the same budget.</p>
+        </div>
+      </article>
+  </div>
+</section>
+
+<section class="section" id="results" aria-labelledby="h-results">
+  <div class="col">
+    <h2 class="headline" id="h-results">More goals reached, far less computed.</h2>
+    <p class="lead">Six goal-reaching tasks span continuous control, manipulation, and navigation. SpikeWAM has the highest six-task mean success, 22.5 points above LeWM on Dev&#8209;500, and is also faster on the GPU.</p>
+
+    <div class="compare-wrap" role="region" aria-label="Comparison table, scrolls sideways on small screens" tabindex="0">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="colgroup" colspan="2">Continuous control</th>
+            <th scope="colgroup" colspan="2" class="gap">Manipulation</th>
+            <th scope="colgroup" colspan="2" class="gap">Navigation</th>
+            <th scope="col" class="gap"></th>
+            <th scope="colgroup" colspan="3" class="gap">Cost per episode</th>
+          </tr>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">PushT</th><th scope="col">Reacher</th>
+            <th scope="col" class="gap">Cube</th><th scope="col">Scene</th>
+            <th scope="col" class="gap">TwoRoom</th><th scope="col">PM-Large</th>
+            <th scope="col" class="gap">Mean (6 tasks)</th>
+            <th scope="col" class="gap">Trans. (×10³)</th><th scope="col">Energy (mJ)</th><th scope="col">Time (ms)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">LeWM</th>
+            <td>85.8</td><td>80.4</td><td class="gap">68.2</td><td>64.8<sup>T</sup></td><td class="gap">83.8</td><td>27.0</td>
+            <td class="gap">68.33</td><td class="gap">60.3</td><td>7,769.5</td><td>530.2</td>
+          </tr>
+          <tr class="ours">
+            <th scope="row">SpikeWAM</th>
+            <td>95.8<span class="gain">+10.0</span></td><td>99.2<span class="gain">+18.8</span></td>
+            <td class="gap">99.2<span class="gain">+31.0</span></td><td>69.8<span class="gain">+5.0</span></td>
+            <td class="gap">100.0<span class="gain">+16.2</span></td><td>80.8<span class="gain">+53.8</span></td>
+            <td class="gap">90.80<span class="gain">+22.5</span></td>
+            <td class="gap">1.37<span class="gain">43.9×</span></td><td>13.4<span class="gain">581×</span></td><td>411.1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note">Dev&#8209;500, success in %. <sup>T</sup> LeWM retrained with the LeWM authors' released code.</p>
+
+    <figure class="fig">
+      <a class="fig-zoom" href="static/img/analysis_search_delay_energy.webp" title="Open the full-size figure"><picture>
+        <source type="image/webp" srcset="static/img/analysis_search_delay_energy.webp">
+        <img src="static/img/analysis_search_delay_energy.png" width="2000" height="471" loading="lazy" decoding="async" alt="Three panels: (a) heat map of the SPS population offset at each planning call of a PushT episode, (b) success against observation delay on PushT and Reacher, where SpikeWAM stays above 92 percent while per-step decoders fall, (c) scatter of mean success against modelled energy on a log axis, where SpikeWAM sits at the top left.">
+      </picture></a>
+      <figcaption>Each planning call refines only the unexecuted steps, as the population offsets of Spike Population Search show <b>(a)</b>. Under a ten-step observation delay, SpikeWAM keeps 92.8% and 93.6% success on PushT and Reacher, versus at most 9.6% and 50.8% without a world model <b>(b)</b>. On the four LeWM tasks it raises mean success over LeWM by 19 points with 581× less modelled energy <b>(c)</b>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section band-grey" id="efficiency" aria-labelledby="h-efficiency">
+  <div class="col">
+    <h2 class="headline" id="h-efficiency">Where the computation goes.</h2>
+    <figure class="fig">
+      <a class="fig-zoom panel" href="static/img/analysis_events_planning.webp" title="Open the full-size figure"><picture>
+        <source type="image/webp" srcset="static/img/analysis_events_planning.webp">
+        <img src="static/img/analysis_events_planning.png" width="2000" height="492" loading="lazy" decoding="async" alt="Left: per-patch encoder energy overlaid on frames of a PushT and a Cube episode, concentrated where the agent and object moved, with frame totals below. Right: planning calls of the PushT episode, with candidate paths around the plan in hand, the refined plan in orange and the executed positions as dots.">
+      </picture></a>
+      <figcaption><b>(a)</b> Modelled encoder energy per patch along a PushT and a Cube episode: later frames reuse the carried state, so their energy concentrates where the agent and the object moved. <b>(b)</b> Planning calls of the same PushT episode: candidates stay close to the plan in hand (dashed), and the refined plan is orange.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section band-black" id="rollouts" aria-labelledby="h-rollouts">
+  <div class="col">
+    <h2 class="headline" id="h-rollouts">Same start, same goal.</h2>
+    <p class="lead">Closed-loop rollouts of LeWM and SpikeWAM from the same start state and goal image, in which LeWM exhausts its budget of 50 steps.</p>
+    <p class="clip-hint">Click a clip to play it.</p>
+    <div class="clips">
+      <figure class="clip">
+        <div class="clip-head" aria-hidden="true"><span>LeWM</span><span>SpikeWAM</span><span>Goal</span></div>
+        <a class="clip-link" href="static/clips/pusht.webp" data-anim="static/clips/pusht.webp" data-task="PushT"><img src="static/clips/pusht_poster.webp" width="832" height="272" loading="lazy" decoding="async" alt="PushT rollout: LeWM, SpikeWAM and the goal image side by side."></a>
+        <figcaption><b>PushT.</b> SpikeWAM reaches the goal at <i>T</i> = 19.</figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="clip-head" aria-hidden="true"><span>LeWM</span><span>SpikeWAM</span><span>Goal</span></div>
+        <a class="clip-link" href="static/clips/reacher.webp" data-anim="static/clips/reacher.webp" data-task="Reacher"><img src="static/clips/reacher_poster.webp" width="832" height="272" loading="lazy" decoding="async" alt="Reacher rollout: LeWM, SpikeWAM and the goal image side by side."></a>
+        <figcaption><b>Reacher.</b> SpikeWAM reaches the goal at <i>T</i> = 45.</figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="clip-head" aria-hidden="true"><span>LeWM</span><span>SpikeWAM</span><span>Goal</span></div>
+        <a class="clip-link" href="static/clips/cube.webp" data-anim="static/clips/cube.webp" data-task="Cube"><img src="static/clips/cube_poster.webp" width="832" height="272" loading="lazy" decoding="async" alt="Cube rollout: LeWM, SpikeWAM and the goal image side by side."></a>
+        <figcaption><b>Cube.</b> SpikeWAM reaches the goal at <i>T</i> = 24.</figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="clip-head" aria-hidden="true"><span>LeWM</span><span>SpikeWAM</span><span>Goal</span></div>
+        <a class="clip-link" href="static/clips/scene.webp" data-anim="static/clips/scene.webp" data-task="Scene"><img src="static/clips/scene_poster.webp" width="832" height="272" loading="lazy" decoding="async" alt="Scene rollout: LeWM, SpikeWAM and the goal image side by side."></a>
+        <figcaption><b>Scene.</b> SpikeWAM reaches the goal at <i>T</i> = 24.</figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="clip-head" aria-hidden="true"><span>LeWM</span><span>SpikeWAM</span><span>Goal</span></div>
+        <a class="clip-link" href="static/clips/tworoom.webp" data-anim="static/clips/tworoom.webp" data-task="TwoRoom"><img src="static/clips/tworoom_poster.webp" width="832" height="272" loading="lazy" decoding="async" alt="TwoRoom rollout: LeWM, SpikeWAM and the goal image side by side."></a>
+        <figcaption><b>TwoRoom.</b> SpikeWAM reaches the goal at <i>T</i> = 21.</figcaption>
+      </figure>
+    </div>
+    <figure class="fig fig-on-black">
+      <a class="fig-zoom panel" href="static/img/rollouts_main.webp" title="Open the full-size figure"><picture>
+        <source type="image/webp" srcset="static/img/rollouts_main.webp">
+        <img src="static/img/rollouts_main.jpg" width="2000" height="1409" loading="lazy" decoding="async" alt="Grid of paired LeWM and SpikeWAM rollouts on TwoRoom, PointMaze, Scene, Cube, Reacher and PushT, frames from top to bottom with the goal image below a dashed line. SpikeWAM succeeds on every task, LeWM fails.">
+      </picture></a>
+      <figcaption>Paired LeWM and SpikeWAM columns on six tasks, top to bottom, with goal states below the dashed line and <i>T</i> the number of executed steps. These are other start states than the clips above.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <p class="footer-line">SpikeWAM · <a href="https://github.com/EmPACTLab">EmPACTLab</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var paper = document.querySelector('.actions a[href=""]');
+  if (paper) {
+    paper.removeAttribute('href');
+    paper.setAttribute('aria-disabled', 'true');
+  }
+  var links = document.querySelectorAll('.clip-link');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hint = document.querySelector('.clip-hint');
+  if (!still && hint) hint.textContent = 'Clips play when they scroll into view. Click a clip to stop or replay it.';
+  function set(a, on) {
+    var img = a.querySelector('img');
+    if (!img.dataset.poster) img.dataset.poster = img.getAttribute('src');
+    img.setAttribute('src', on ? a.getAttribute('data-anim') : img.dataset.poster);
+    a.dataset.on = on ? '1' : '';
+    a.setAttribute('aria-pressed', on ? 'true' : 'false');
+    a.setAttribute('aria-label', 'Play ' + a.getAttribute('data-task') + ' rollout clip');
+  }
+  for (var i = 0; i < links.length; i++) {
+    links[i].setAttribute('role', 'button');
+    set(links[i], false);
+    links[i].addEventListener('click', function (e) {
+      e.preventDefault(); this.dataset.user = '1'; set(this, !this.dataset.on);
+    });
+    links[i].addEventListener('keydown', function (e) {
+      if (e.key === ' ') { e.preventDefault(); this.click(); }
+    });
+  }
+  var anims = document.querySelectorAll('.feature .anim');
+  var aio = !still && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      var f = en.target; f.dataset.off = en.intersectionRatio < 0.4 ? '1' : '';
+      f.classList.toggle('is-paused', !!(f.dataset.off || f.dataset.user));
+    });
+  }, { threshold: [0, 0.4, 1] }) : null;
+  for (var m = 0; m < anims.length; m++) {
+    if (still) break;
+    (function (f) {
+      var h = f.closest('.feature').querySelector('.tile-heading');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'anim-toggle';
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', 'Pause animation: ' + (h ? h.textContent : ''));
+      b.addEventListener('click', function () {
+        f.dataset.user = f.dataset.user ? '' : '1';
+        b.setAttribute('aria-pressed', f.dataset.user ? 'true' : 'false');
+        f.classList.toggle('is-paused', !!(f.dataset.off || f.dataset.user));
+      });
+      f.appendChild(b); f.classList.add('has-toggle');
+      if (aio) aio.observe(f);
+    })(anims[m]);
+  }
+  if (!('IntersectionObserver' in window)) return;
+  if (!still) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (en.isIntersecting && !en.target.dataset.user) { set(en.target, true); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -15% 0px' });
+    for (var j = 0; j < links.length; j++) io.observe(links[j]);
+  }
+  var bar = document.querySelector('.localnav-links');
+  var nav = bar.querySelectorAll('a');
+  var so = new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      for (var k = 0; k < nav.length; k++) {
+        var on = nav[k].getAttribute('href') === '#' + en.target.id;
+        if (on) {
+          nav[k].setAttribute('aria-current', 'true');
+          var x = nav[k].offsetLeft - (bar.clientWidth - nav[k].offsetWidth) / 2;
+          if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: Math.max(0, x), behavior: still ? 'auto' : 'smooth' });
+        } else nav[k].removeAttribute('aria-current');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  for (var k = 0; k < nav.length; k++) {
+    var sec = document.querySelector(nav[k].getAttribute('href'));
+    if (sec) so.observe(sec);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" class="anim anim-perception" viewBox="0 0 640 400" role="img" aria-labelledby="an-perception-title an-perception-desc">
+<style>
+/* shared anim rules: begin */
+.anim { --T: 12s; --a-ink:#1d1d1f; --a-ink2:#6e6e73; --a-ink3:#86868b; --a-line:#d2d2d7; --a-fill:#f5f5f7; --a-panel:#ffffff; --a-accent:#ff5a1f; --a-good:#008009; --a-bad:#d70015; margin:0; }
+.anim svg { display:block; width:100%; height:auto; font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.anim[data-scrub] * { animation-play-state: paused !important; animation-delay: calc(var(--scrub, 0) * -1s) !important; }
+.anim.is-paused * { animation-play-state: paused !important; }
+.anim.an-static * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .anim * { animation: none !important; } }
+/* shared anim rules: end */
+svg.anim { font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; background:#ffffff; }
+/* perception: drawing */
+.anim-perception text { font-size: 13px; fill: var(--a-ink2); }
+.anim-perception .an-perception-key { font-weight: 600; fill: var(--a-ink); }
+.anim-perception .an-perception-v { font-weight: 600; fill: var(--a-ink); }
+.anim-perception .an-perception-axis { fill: none; stroke: var(--a-ink3); stroke-width: 1.5; stroke-linecap: round; }
+.anim-perception .an-perception-base { fill: none; stroke: var(--a-line); stroke-width: 1.5; stroke-linecap: round; }
+.anim-perception .an-perception-level { fill: none; stroke: var(--a-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 520 600; stroke-dashoffset: 0; }
+.anim-perception .an-perception-tk path { fill: none; stroke: var(--a-accent); stroke-width: 2; stroke-linecap: round; }
+.anim-perception .an-perception-tk circle { fill: var(--a-accent); }
+.anim-perception .an-perception-tk { transform-box: fill-box; transform-origin: 50% 100%; }
+.anim-perception .an-perception-dn { transform-origin: 50% 0%; }
+.anim-perception .an-perception-bg { fill: var(--a-fill); }
+.anim-perception .an-perception-c rect { fill: var(--a-accent); fill-opacity: 0.9; }
+.anim-perception .an-perception-c .an-perception-w { fill-opacity: 0.4; }
+.anim-perception .an-perception-all rect { fill-opacity: 0.55; }
+.anim-perception .an-perception-c { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* perception: one 12 s timeline, keyframes in percent of it */
+.anim-perception .an-perception-axes,
+.anim-perception .an-perception-level,
+.anim-perception .an-perception-tk,
+.anim-perception .an-perception-say,
+.anim-perception .an-perception-g,
+.anim-perception .an-perception-c,
+.anim-perception .an-perception-v { animation-duration: var(--T); animation-iteration-count: infinite; animation-fill-mode: both; }
+@keyframes an-perception-axes { 0% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 8%, 96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-axes { animation-name: an-perception-axes; }
+@keyframes an-perception-level {
+  0% { opacity: 0; stroke-dashoffset: 520; }
+  7.9% { opacity: 0; stroke-dashoffset: 520; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  8% { opacity: 1; stroke-dashoffset: 520; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  13.2% { opacity: 1; stroke-dashoffset: 424; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  17.9% { opacity: 1; stroke-dashoffset: 336; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  24% { opacity: 1; stroke-dashoffset: 224; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  30.8% { opacity: 1; stroke-dashoffset: 96; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  36% { opacity: 1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  96% { opacity: 1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+.anim-perception .an-perception-level { animation-name: an-perception-level; }
+@keyframes an-perception-tk1 { 0%, 11.6% { opacity: 0; transform: scaleY(0.2); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 13.2%, 96% { opacity: 1; transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-tk1 { animation-name: an-perception-tk1; }
+@keyframes an-perception-tk2 { 0%, 16.2% { opacity: 0; transform: scaleY(0.2); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 17.8%, 96% { opacity: 1; transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-tk2 { animation-name: an-perception-tk2; }
+@keyframes an-perception-tk3 { 0%, 22.4% { opacity: 0; transform: scaleY(0.2); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 24%, 96% { opacity: 1; transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-tk3 { animation-name: an-perception-tk3; }
+@keyframes an-perception-tk4 { 0%, 29% { opacity: 0; transform: scaleY(0.2); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 30.8%, 96% { opacity: 1; transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-tk4 { animation-name: an-perception-tk4; }
+@keyframes an-perception-say { 0%, 36% { opacity: 0; transform: translateY(4px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 44%, 96% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-say { animation-name: an-perception-say; }
+@keyframes an-perception-g0 { 0%, 44% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 46%, 96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-g0 { animation-name: an-perception-g0; }
+@keyframes an-perception-c0 { 0%, 45.5% { opacity: 0; transform: scale(0.85); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 48%, 96% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-c0 { animation-name: an-perception-c0; }
+@keyframes an-perception-v0 { 0%, 48% { opacity: 0; transform: translateY(4px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 50.5%, 96% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-v0 { animation-name: an-perception-v0; }
+@keyframes an-perception-g1 { 0%, 50.6% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 52.6%, 96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-g1 { animation-name: an-perception-g1; }
+@keyframes an-perception-c1 { 0%, 52.1% { opacity: 0; transform: scale(0.85); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 54.6%, 96% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-c1 { animation-name: an-perception-c1; }
+@keyframes an-perception-v1 { 0%, 54.6% { opacity: 0; transform: translateY(4px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 57.1%, 96% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-v1 { animation-name: an-perception-v1; }
+@keyframes an-perception-g2 { 0%, 57.2% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 59.2%, 96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-g2 { animation-name: an-perception-g2; }
+@keyframes an-perception-c2 { 0%, 58.7% { opacity: 0; transform: scale(0.85); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 61.2%, 96% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-c2 { animation-name: an-perception-c2; }
+@keyframes an-perception-v2 { 0%, 61.2% { opacity: 0; transform: translateY(4px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 63.7%, 96% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-v2 { animation-name: an-perception-v2; }
+@keyframes an-perception-g3 { 0%, 63.8% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 65.8%, 96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-g3 { animation-name: an-perception-g3; }
+@keyframes an-perception-c3 { 0%, 65.3% { opacity: 0; transform: scale(0.85); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 67.8%, 96% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-c3 { animation-name: an-perception-c3; }
+@keyframes an-perception-v3 { 0%, 67.8% { opacity: 0; transform: translateY(4px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 70.3%, 96% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-v3 { animation-name: an-perception-v3; }
+@keyframes an-perception-g4 { 0%, 70.4% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 72.4%, 96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-g4 { animation-name: an-perception-g4; }
+@keyframes an-perception-c4 { 0%, 71.9% { opacity: 0; transform: scale(0.85); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 74.4%, 96% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-c4 { animation-name: an-perception-c4; }
+@keyframes an-perception-v4 { 0%, 74.4% { opacity: 0; transform: translateY(4px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 76.9%, 96% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-v4 { animation-name: an-perception-v4; }
+@keyframes an-perception-g5 { 0%, 77% { opacity: 0; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 79%, 96% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-g5 { animation-name: an-perception-g5; }
+@keyframes an-perception-c5 { 0%, 78.5% { opacity: 0; transform: scale(0.85); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 81%, 96% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-c5 { animation-name: an-perception-c5; }
+@keyframes an-perception-v5 { 0%, 81% { opacity: 0; transform: translateY(4px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 83.5%, 96% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); } 100% { opacity: 0; } }
+.anim-perception .an-perception-v5 { animation-name: an-perception-v5; }
+</style>
+  <title id="an-perception-title">Perception sends only what changed</title>
+  <desc id="an-perception-desc">A stepped line shows one activation level of the encoder changing over successive observations, with an orange tick under each step for the signed change the sigma-delta encoder sends, up for a rise and down for a fall. Six patch grids of one PushT episode then show that the goal image lights every patch and costs 7.78 mJ, while the frames at t = 0 to 20 light only the patches where something moved and cost 0.68 to 2.26 mJ.</desc>
+  <defs>
+    <rect id="an-perception-tile" width="72" height="72" rx="4"/>
+  </defs>
+
+  <g class="an-perception-chart">
+    <g class="an-perception-axes">
+      <path class="an-perception-axis" d="M24 128H416"/>
+      <path class="an-perception-base" d="M24 160H416"/>
+      <text class="an-perception-lbl" x="416" y="116" text-anchor="end">observations</text>
+    </g>
+    <path class="an-perception-level" d="M24 112H88V80H160V64H240V96H320V48H416"/>
+    <g class="an-perception-ticks">
+      <g class="an-perception-tk an-perception-up an-perception-tk1"><path d="M88 160V144"/><circle cx="88" cy="144" r="3"/></g>
+      <g class="an-perception-tk an-perception-up an-perception-tk2"><path d="M160 160V152"/><circle cx="160" cy="152" r="3"/></g>
+      <g class="an-perception-tk an-perception-dn an-perception-tk3"><path d="M240 160V176"/><circle cx="240" cy="176" r="3"/></g>
+      <g class="an-perception-tk an-perception-up an-perception-tk4"><path d="M320 160V136"/><circle cx="320" cy="136" r="3"/></g>
+    </g>
+    <text class="an-perception-lbl an-perception-say" x="440" y="152">the encoder sends<tspan class="an-perception-key" x="440" dy="18">the signed change</tspan></text>
+  </g>
+
+  <g class="an-perception-grids">
+    <g class="an-perception-g an-perception-g0">
+      <text class="an-perception-lbl" x="60" y="232" text-anchor="middle">goal image</text>
+      <use class="an-perception-bg" href="#an-perception-tile" x="24" y="248"/>
+      <g class="an-perception-c an-perception-c0 an-perception-all">
+        <rect x="25" y="249" width="10" height="10" rx="1.5"/><rect x="37" y="249" width="10" height="10" rx="1.5"/><rect x="49" y="249" width="10" height="10" rx="1.5"/><rect x="61" y="249" width="10" height="10" rx="1.5"/><rect x="73" y="249" width="10" height="10" rx="1.5"/><rect x="85" y="249" width="10" height="10" rx="1.5"/>
+        <rect x="25" y="261" width="10" height="10" rx="1.5"/><rect x="37" y="261" width="10" height="10" rx="1.5"/><rect x="49" y="261" width="10" height="10" rx="1.5"/><rect x="61" y="261" width="10" height="10" rx="1.5"/><rect x="73" y="261" width="10" height="10" rx="1.5"/><rect x="85" y="261" width="10" height="10" rx="1.5"/>
+        <rect x="25" y="273" width="10" height="10" rx="1.5"/><rect x="37" y="273" width="10" height="10" rx="1.5"/><rect x="49" y="273" width="10" height="10" rx="1.5"/><rect x="61" y="273" width="10" height="10" rx="1.5"/><rect x="73" y="273" width="10" height="10" rx="1.5"/><rect x="85" y="273" width="10" height="10" rx="1.5"/>
+        <rect x="25" y="285" width="10" height="10" rx="1.5"/><rect x="37" y="285" width="10" height="10" rx="1.5"/><rect x="49" y="285" width="10" height="10" rx="1.5"/><rect x="61" y="285" width="10" height="10" rx="1.5"/><rect x="73" y="285" width="10" height="10" rx="1.5"/><rect x="85" y="285" width="10" height="10" rx="1.5"/>
+        <rect x="25" y="297" width="10" height="10" rx="1.5"/><rect x="37" y="297" width="10" height="10" rx="1.5"/><rect x="49" y="297" width="10" height="10" rx="1.5"/><rect x="61" y="297" width="10" height="10" rx="1.5"/><rect x="73" y="297" width="10" height="10" rx="1.5"/><rect x="85" y="297" width="10" height="10" rx="1.5"/>
+        <rect x="25" y="309" width="10" height="10" rx="1.5"/><rect x="37" y="309" width="10" height="10" rx="1.5"/><rect x="49" y="309" width="10" height="10" rx="1.5"/><rect x="61" y="309" width="10" height="10" rx="1.5"/><rect x="73" y="309" width="10" height="10" rx="1.5"/><rect x="85" y="309" width="10" height="10" rx="1.5"/>
+      </g>
+    </g>
+    <text class="an-perception-v an-perception-v0" x="60" y="344" text-anchor="middle">7.78 mJ</text>
+
+    <g class="an-perception-g an-perception-g1">
+      <text class="an-perception-lbl" x="164" y="232" text-anchor="middle">t = 0</text>
+      <use class="an-perception-bg" href="#an-perception-tile" x="128" y="248"/>
+      <g class="an-perception-c an-perception-c1">
+        <rect x="141" y="261" width="10" height="10" rx="1.5"/>
+        <rect x="153" y="261" width="10" height="10" rx="1.5"/>
+        <rect x="153" y="273" width="10" height="10" rx="1.5"/>
+        <rect x="153" y="285" width="10" height="10" rx="1.5"/>
+        <rect x="165" y="285" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="165" y="261" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="141" y="273" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="165" y="273" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="177" y="285" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="177" y="297" width="10" height="10" rx="1.5"/>
+      </g>
+    </g>
+    <text class="an-perception-v an-perception-v1" x="164" y="344" text-anchor="middle">2.26 mJ</text>
+
+    <g class="an-perception-g an-perception-g2">
+      <text class="an-perception-lbl" x="268" y="232" text-anchor="middle">t = 5</text>
+      <use class="an-perception-bg" href="#an-perception-tile" x="232" y="248"/>
+      <g class="an-perception-c an-perception-c2">
+        <rect x="257" y="273" width="10" height="10" rx="1.5"/>
+        <rect x="269" y="273" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="257" y="285" width="10" height="10" rx="1.5"/>
+      </g>
+    </g>
+    <text class="an-perception-v an-perception-v2" x="268" y="344" text-anchor="middle">0.68 mJ</text>
+
+    <g class="an-perception-g an-perception-g3">
+      <text class="an-perception-lbl" x="372" y="232" text-anchor="middle">t = 10</text>
+      <use class="an-perception-bg" href="#an-perception-tile" x="336" y="248"/>
+      <g class="an-perception-c an-perception-c3">
+        <rect x="361" y="273" width="10" height="10" rx="1.5"/>
+        <rect x="373" y="285" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="373" y="273" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="361" y="285" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="385" y="285" width="10" height="10" rx="1.5"/>
+      </g>
+    </g>
+    <text class="an-perception-v an-perception-v3" x="372" y="344" text-anchor="middle">1.15 mJ</text>
+
+    <g class="an-perception-g an-perception-g4">
+      <text class="an-perception-lbl" x="476" y="232" text-anchor="middle">t = 15</text>
+      <use class="an-perception-bg" href="#an-perception-tile" x="440" y="248"/>
+      <g class="an-perception-c an-perception-c4">
+        <rect x="477" y="273" width="10" height="10" rx="1.5"/>
+        <rect x="477" y="285" width="10" height="10" rx="1.5"/>
+        <rect x="489" y="285" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="489" y="273" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="465" y="285" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="477" y="297" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="489" y="297" width="10" height="10" rx="1.5"/>
+      </g>
+    </g>
+    <text class="an-perception-v an-perception-v4" x="476" y="344" text-anchor="middle">1.42 mJ</text>
+
+    <g class="an-perception-g an-perception-g5">
+      <text class="an-perception-lbl" x="580" y="232" text-anchor="middle">t = 20</text>
+      <use class="an-perception-bg" href="#an-perception-tile" x="544" y="248"/>
+      <g class="an-perception-c an-perception-c5">
+        <rect x="581" y="285" width="10" height="10" rx="1.5"/>
+        <rect x="593" y="285" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="593" y="273" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="581" y="297" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="593" y="297" width="10" height="10" rx="1.5"/>
+        <rect class="an-perception-w" x="605" y="285" width="10" height="10" rx="1.5"/>
+      </g>
+    </g>
+    <text class="an-perception-v an-perception-v5" x="580" y="344" text-anchor="middle">1.27 mJ</text>
+  </g>
+</svg>
